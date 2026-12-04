@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 12 Founder Handbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="../shared/founder.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupFounder({
+  cls: 12, year: 2026, ages: "17–18", levelName: "Founder", certName: "Founder Level",
+  subject: "Founder Sprint: build, launch, grow, pitch", defaultGear: "Approved tools",
+  coverTitle: "Founder<br>Sprint",
+  coverLine: "Take your validated idea, build an MVP, launch it to real users, measure what they do, change it because of what you learn, and pitch it with evidence at Revonix Demo Day.",
+  motto: "Make something people want, and prove it.", unitWord: "sprints", footerName: "Founder Handbook",
+  stages: [
+    { name: "Build", line: "Apr–Jun · lock, build, launch", upto: 2 },
+    { name: "Grow", line: "Jul–Sep · iterate, GTM, market", upto: 5 },
+    { name: "Pitch", line: "Oct–Jan · pitch, portfolio, graduate", upto: 99 },
+  ],
+  coverIcons: ["rocket", "chart", "trophy"],
+  extraTrademarks: "GitHub is a trademark of GitHub, Inc. Supabase, Vercel, Netlify and PostHog are trademarks of their owners. Y Combinator and Startup School belong to Y Combinator. The Diamond Challenge belongs to the University of Delaware. Startup India and DPIIT are Government of India programmes. ASCI is the Advertising Standards Council of India.",
+  backTitle: "Founder Sprint",
+  backLine: "I built a product, put it in front of real users, changed it because of what I learned, and can pitch it with evidence.",
+  blurb: "Class 12 completes the Revonix ladder. Founding teams lock a validated idea, build an MVP in the summer, launch to at least ten real users, measure activation and retention, iterate from evidence, run ethical go-to-market experiments, and learn how startups become companies in India at 18. They turn this work into CBSE 066 projects, pitch at Revonix Demo Day, and finish with a portfolio and a responsible handover before boards.",
+  inside: [["lock", "Idea lock and MVP scope"], ["build", "Build and launch the MVP"], ["chart", "Activation, retention, iteration"], ["megaphone", "Go-to-market and Startup India"], ["mic", "Pitch, video and Demo Day"], ["portfolio", "Portfolio v2 and handover"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["MVP", "Launch", "Growth", "Demo Day"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

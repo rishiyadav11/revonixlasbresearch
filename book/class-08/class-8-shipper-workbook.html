@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 8 Shipper Workbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupMaker({
+  cls: 8, year: 2026, ages: "13–14", levelName: "Shipper", certName: "Builder Level",
+  subject: "Git, cloud apps &amp; IoT",
+  coverTitle: "Shipper<br>Workbook",
+  coverLine: "Put your work live on the internet, share data in the cloud, and connect Wi-Fi gadgets to apps and websites.",
+  coverIcons: ["repo", "cloud", "esp32"],
+  extraTrademarks: "Git is a trademark of the Software Freedom Conservancy. GitHub is a trademark of GitHub, Inc. Figma is a trademark of Figma, Inc. ESP32 is a product of Espressif Systems. Arduino is a trademark of Arduino SA. MIT App Inventor is a project of MIT. Lighthouse is a Google project.",
+  backTitle: "Shipper",
+  backLine: "I can ship real work: live websites, cloud apps and connected gadgets, built with a team.",
+  blurb: "Class 8 completes the Builder level. Children use Git and GitHub like professional developers, publish a responsive and accessible portfolio, build a community app that shares data in the cloud and test it with real users, learn to question AI answers and spot fakes, and build ESP32 Wi-Fi gadgets with live dashboards. They finish by shipping one capstone where a gadget, an app and a website work together.",
+  inside: [["repo", "Git, GitHub, branches and pull requests"], ["phone", "Responsive, accessible portfolios"], ["cloud", "Cloud apps tested with real users"], ["question", "Prompts, hallucinations and deepfakes"], ["esp32", "ESP32 Wi-Fi gadgets and dashboards"], ["solder", "Design docs, soldering and a capstone"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["Git", "Cloud apps", "IoT", "Design"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

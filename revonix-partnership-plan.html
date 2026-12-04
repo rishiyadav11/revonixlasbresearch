@@ -1,0 +1,392 @@
+<title>Revonix Partnership Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, a verdict block up top, then sections in the order you will act on them. */
+:root {
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --fg: #16212b;
+  --muted: #5a6875;
+  --line: #d9e0e6;
+  --accent: #0f6e8c;
+  --accent-soft: #e2f0f4;
+  --warn: #a35a00;
+  --warn-soft: #fbf0e1;
+  --bad: #a3302a;
+  --good: #2f7a3e;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181e; --surface: #18222a; --fg: #e5ebef; --muted: #9aa8b3; --line: #2b3741;
+    --accent: #5ab8d6; --accent-soft: #16313b; --warn: #e9a54b; --warn-soft: #33270f;
+    --bad: #ec7d76; --good: #6fc583; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181e; --surface: #18222a; --fg: #e5ebef; --muted: #9aa8b3; --line: #2b3741;
+  --accent: #5ab8d6; --accent-soft: #16313b; --warn: #e9a54b; --warn-soft: #33270f;
+  --bad: #ec7d76; --good: #6fc583; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font: 17px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+ul, ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+section { display: grid; gap: 18px; }
+.eyebrow { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.95rem; }
+header { display: grid; gap: 12px; }
+
+.verdict {
+  background: var(--accent-soft); border-radius: 10px; padding: 24px 26px; display: grid; gap: 12px;
+}
+.verdict p { font-size: 1.15rem; }
+.verdict strong { color: var(--accent); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.role {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0;
+}
+.role .who { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
+.role .tag { font: 500 0.75rem/1.3 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.role ul { font-size: 0.97rem; }
+.role .time { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.9rem; color: var(--muted); }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 700; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 700; border-bottom: 2px solid var(--fg); }
+
+.split { display: grid; gap: 10px; }
+.bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; font: 500 0.85rem/44px var(--font-mono); color: #fff; }
+.bar span { padding: 0 10px; white-space: nowrap; overflow: hidden; }
+.b-r { background: #0f6e8c; } .b-n { background: #3b8f6a; } .b-d { background: #8a6a2b; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.92rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+.note {
+  border-left: 3px solid var(--warn); background: var(--warn-soft);
+  padding: 14px 18px; border-radius: 0 8px 8px 0; display: grid; gap: 6px;
+}
+.note b { color: var(--warn); }
+
+.truths { display: grid; gap: 14px; }
+.truth { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.truth:last-child { border-bottom: 0; }
+.truth .lbl { font: 500 0.75rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+.lbl.them { color: var(--accent); } .lbl.you { color: var(--warn); } .lbl.both { color: var(--good); }
+@media (max-width: 560px) { .truth { grid-template-columns: 1fr; gap: 4px; } }
+
+.script {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 22px 24px; display: grid; gap: 12px; font-size: 1.02rem;
+}
+.script p { max-width: none; }
+.script .speaker { font: 500 0.75rem/1 var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+.copy-btn {
+  justify-self: start; font: 600 0.9rem var(--font-body); padding: 8px 14px; border-radius: 6px;
+  border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer;
+}
+.copy-btn:hover { background: var(--accent-soft); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.timeline { display: grid; gap: 0; }
+.step { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+.step .when { font: 500 0.85rem/1.5 var(--font-mono); color: var(--accent); }
+.step h3 { margin-bottom: 6px; }
+@media (max-width: 560px) { .step { grid-template-columns: 1fr; gap: 4px; } }
+
+.checks { list-style: none; padding: 0; display: grid; gap: 8px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 6px; border: 1.5px solid var(--muted); border-radius: 3px; }
+
+.flags li strong { color: var(--bad); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Revonix Labs 2.0 · Founder decision · 25 Oct 2026</span>
+  <h1>Revonix Partnership Plan</h1>
+  <p class="meta">For Rishi Yadav. How to set up the partnership with Nishant and Dheeraj, what to ask each of them for, how to split ownership, and how to run Revonix fast for the April 2027 school session.</p>
+</header>
+
+<div class="verdict">
+  <span class="eyebrow">The short answer</span>
+  <p>Nishant and Dheeraj are probably not unserious. <strong>Nobody has told them exactly what their job is.</strong> You are measuring them against an operator's workload, but they were brought in as an investor and a legal partner. Fix the roles, put the money and ownership in writing within 30 days, and send them numbers every week. If they still don't deliver on clear, written asks, that is your real answer, and you change the structure then.</p>
+  <p>Keep majority control with you, because you are the only full-time person. Use vesting for everyone, you included.</p>
+</div>
+
+<!-- What is really going on -->
+<section>
+  <span class="eyebrow">Honest read</span>
+  <h2>What is really happening</h2>
+  <div class="truths">
+    <div class="truth"><span class="lbl them">About them</span><p>They have no background in schools, curriculum or ed-tech sales. Without a clear ask, a part-time partner waits. Waiting looks like "not serious" from where you sit.</p></div>
+    <div class="truth"><span class="lbl them">About them</span><p>Their value is money, legal safety and their network. In Haryana, people who co-own a hospital usually know school owners, trustees and local families. That network is worth more than any operating work they could do for you.</p></div>
+    <div class="truth"><span class="lbl you">About you</span><p>You closed Revonix once already. They may be holding back to see if this time it lasts. They will be won over by numbers (demos booked, schools signed), not by how hard you work.</p></div>
+    <div class="truth"><span class="lbl you">About you</span><p>Doing everything yourself is a bottleneck. It feels like commitment, but it caps how fast Revonix can grow and it leads to burnout. You need one paid helper early, and a small stipend for yourself.</p></div>
+    <div class="truth"><span class="lbl both">About both</span><p>You are already partners in Vijay Hospital. An unwritten deal here can damage that relationship too. Writing everything down protects the friendship. It is not a sign of distrust.</p></div>
+  </div>
+</section>
+
+<!-- Roles -->
+<section>
+  <span class="eyebrow">Step 1</span>
+  <h2>Give each person one clear job</h2>
+  <p>Stop comparing effort. Compare whether each person delivered what they signed up for.</p>
+  <div class="cols">
+    <div class="role">
+      <span class="tag">CEO · full-time operator</span>
+      <span class="who">Rishi</span>
+      <ul>
+        <li>Product: curriculum, kits, mentor training</li>
+        <li>Sales: school outreach, demos, proposals, closing</li>
+        <li>Marketing: reels, LinkedIn, ads</li>
+        <li>Hiring and managing mentors</li>
+        <li>Day-to-day spending within the agreed budget</li>
+        <li>Monday update to partners</li>
+      </ul>
+      <div class="time">Time: full-time. Decides everything day-to-day.</div>
+    </div>
+    <div class="role">
+      <span class="tag">Finance partner · investor</span>
+      <span class="who">Nishant</span>
+      <ul>
+        <li>Fund the agreed amount, in tranches, on time</li>
+        <li>Open and co-sign the company bank account</li>
+        <li>Monthly review of spends against budget</li>
+        <li>2 warm intros a month to school owners, trustees or principals</li>
+        <li>Join the monthly review meeting</li>
+      </ul>
+      <div class="time">Time: about 3–4 hours a month.</div>
+    </div>
+    <div class="role">
+      <span class="tag">Legal &amp; compliance partner</span>
+      <span class="who">Dheeraj</span>
+      <ul>
+        <li>Register the Pvt Ltd company, PAN, GST, DPIIT startup recognition</li>
+        <li>Draft the founders' agreement (see checklist below)</li>
+        <li>School MOU / contract template, mentor contract, NDA</li>
+        <li>Trademark "Revonix", compliance calendar, filings</li>
+        <li>2 warm intros a month to school owners or principals</li>
+      </ul>
+      <div class="time">Time: heavy in the first 30 days, then about 4 hours a month.</div>
+    </div>
+  </div>
+  <div class="note"><b>The one ask that matters most from both of them:</b><p>2 school introductions each per month. That is 4 warm leads a month you did not have to chase. A warm intro from a respected local person closes far faster than a cold WhatsApp message.</p></div>
+</section>
+
+<!-- Money -->
+<section>
+  <span class="eyebrow">Step 2</span>
+  <h2>Tell Nishant the exact amount and what it buys</h2>
+  <p>Never ask for "support". Ask for a number, a reason and a date. The figures below are my estimates for a lean Haryana setup. Replace them with your real costs before the meeting.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Monthly cost (estimate)</th><th class="num">₹ / month</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Your stipend</td><td class="num">20,000</td><td>So you can stay full-time without stress. Not optional.</td></tr>
+      <tr><td>1 mentor (part-time to start)</td><td class="num">15,000</td><td>Runs demos and pilots so you can sell</td></tr>
+      <tr><td>Travel to schools</td><td class="num">8,000</td><td>5 school visits a day, a few days a week</td></tr>
+      <tr><td>Meta ads + content</td><td class="num">10,000</td><td>₹300–350/day ads from the marketing playbook</td></tr>
+      <tr><td>Print, demo consumables</td><td class="num">4,000</td><td>Brochures, components used in demos</td></tr>
+      <tr><td>Phone, software, domain, misc</td><td class="num">3,000</td><td>WhatsApp Business, email, tools</td></tr>
+      <tr class="total"><td>Monthly burn</td><td class="num">60,000</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>One-time cost (estimate)</th><th class="num">₹</th></tr></thead>
+    <tbody>
+      <tr><td>Pvt Ltd registration, GST, trademark (Dheeraj at cost)</td><td class="num">20,000</td></tr>
+      <tr><td>Demo kit set: robotics kits, Arduino, sensors, tools</td><td class="num">1,20,000</td></tr>
+      <tr><td>Brochure design, website fixes</td><td class="num">10,000</td></tr>
+      <tr class="total"><td>One-time total</td><td class="num">1,50,000</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>6 months of runway ≈ ₹3.6 lakh + ₹1.5 lakh ≈ ₹5.1 lakh. Ask for ₹6 lakh</strong> to keep a buffer. Release it in tranches tied to milestones, so Nishant sees progress before each payment.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Tranche</th><th class="num">Amount</th><th>Released when</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="num">₹2.5 L</td><td>Agreement signed and company registered (by end of Nov 2026)</td></tr>
+      <tr><td>2</td><td class="num">₹2.0 L</td><td>2 schools signed for a pilot or a letter of intent</td></tr>
+      <tr><td>3</td><td class="num">₹1.5 L</td><td>First paying school confirmed for the April 2027 session</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- Equity -->
+<section>
+  <span class="eyebrow">Step 3</span>
+  <h2>Split ownership by what each person puts in</h2>
+  <p>You bring the idea, the curriculum, the brand from version 1, and full-time work. Nishant brings cash and takes the money risk. Dheeraj brings legal work that would otherwise cost fees, plus his network.</p>
+  <div class="split">
+    <div class="bar" role="img" aria-label="Recommended split: Rishi 65 percent, Nishant 25 percent, Dheeraj 10 percent">
+      <span class="b-r" style="width:65%">Rishi 65%</span><span class="b-n" style="width:25%">Nishant 25%</span><span class="b-d" style="width:10%">D 10%</span>
+    </div>
+    <div class="legend">
+      <span><i class="b-r"></i>Rishi 65%: operator, founder, curriculum IP</span>
+      <span><i class="b-n"></i>Nishant 25%: earned as each tranche is paid</span>
+      <span><i class="b-d"></i>Dheeraj 5% + 5%: 5% for legal work, 5% more for school deals he brings in</span>
+    </div>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Rule</th><th>How it works</th></tr></thead>
+    <tbody>
+      <tr><td>Vesting for everyone</td><td>Shares are earned over 4 years with a 1-year cliff. If someone leaves early, the company buys back the unearned part at face value. You vest too. It shows them you will not shut down again.</td></tr>
+      <tr><td>Nishant's shares follow the money</td><td>About a third of his 25% is earned with each tranche. If a tranche is not paid, that part does not vest.</td></tr>
+      <tr><td>Dheeraj's second 5%</td><td>Earned in steps, for example 1% for each school he brings that signs a paid contract, up to 5%.</td></tr>
+      <tr><td>You stay above 51%</td><td>Until an outside investor comes in, you never go below 51%. The full-time operator must be able to make decisions.</td></tr>
+      <tr><td>Big decisions need all three</td><td>New partner or investor, selling the company, taking a loan, any single spend over ₹50,000 outside the budget.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note"><b>If Nishant wants less equity or wants his money back:</b><p>Option B: 15% equity, and part of the money (say ₹3 lakh) as an interest-free loan repaid from profits after the company makes money. You keep more ownership and he still gets his money back. Either option is fair. What matters is that the deal is written down.</p></div>
+</section>
+
+<!-- Agreement -->
+<section>
+  <span class="eyebrow">Step 4</span>
+  <h2>Founders' agreement checklist for Dheeraj</h2>
+  <p>Ask Dheeraj to draft this within 30 days. How quickly and how well he does it will also show you how serious he is.</p>
+  <ul class="checks">
+    <li>Company type: Private Limited, not a partnership firm (needed for vesting, equity and future investors)</li>
+    <li>Shareholding and vesting as above, with good-leaver and bad-leaver buyback terms</li>
+    <li>Roles and responsibilities of each founder, in writing</li>
+    <li>Nishant's funding schedule and what happens if a tranche is missed</li>
+    <li>IP assignment: curriculum, brand, content and code belong to the company, not to any person</li>
+    <li>Decision rights: what you decide alone, what needs all three</li>
+    <li>Deadlock rule: if the three of you disagree, who decides (for example a named mentor or mediator)</li>
+    <li>Exit: how a partner can sell their shares, right of first refusal for the others</li>
+    <li>Founder salaries, and when they can increase</li>
+    <li>Information rights: Monday update and monthly accounts for Nishant</li>
+    <li>Revonix money, accounts and decisions kept fully separate from Vijay Hospital</li>
+  </ul>
+</section>
+
+<!-- Conversation -->
+<section>
+  <span class="eyebrow">Step 5</span>
+  <h2>The conversation</h2>
+  <p>One 90-minute meeting, in person, with all three of you. Not on WhatsApp. Agenda:</p>
+  <ol>
+    <li>What you have felt, without blaming anyone (5 min)</li>
+    <li>Where Revonix is today and the 90-day goal (15 min)</li>
+    <li>Each person's role (20 min)</li>
+    <li>The money: amount, tranches, budget (20 min)</li>
+    <li>Ownership, vesting and the agreement (20 min)</li>
+    <li>Weekly and monthly rhythm, then fix dates for each next step (10 min)</li>
+  </ol>
+  <div class="script" id="script">
+    <span class="speaker">How to open it, in your words</span>
+    <p>"Bhai, main roz Revonix pe full-time kaam kar raha hu: curriculum, schools, marketing, sab. Kuch time se mujhe lag raha tha ki tum log utne involved nahi ho. Phir mujhe samajh aaya ki galti meri thi. Maine kabhi clearly bataya hi nahi ki mujhe tumse exactly kya chahiye, aur tumhara background bhi alag hai."</p>
+    <p>"Isliye aaj main clear asks le ke aaya hu. Nishant, mujhe agle 6 mahine ke liye ₹6 lakh chahiye, teen hisso mein, aur har hissa ek milestone se juda hoga. Dheeraj, company registration, founders' agreement aur school ka MOU template, 30 din mein. Aur dono se, har mahine 2 school owners ya principals se intro."</p>
+    <p>"Main har Monday ek page ka update bhejunga: kitne schools se baat hui, kitne demo, kitna paisa laga. Equity hum likhit mein karenge, vesting ke saath, sabke liye, mere liye bhi. Taaki kabhi koi peeche hate toh hamari dosti aur hospital wali partnership kharab na ho."</p>
+    <button class="copy-btn" id="copyScript" type="button">Copy script</button>
+  </div>
+</section>
+
+<!-- Rhythm -->
+<section>
+  <span class="eyebrow">Step 6</span>
+  <h2>A rhythm that builds trust</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>When</th><th>What</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>Every Monday</td><td>One WhatsApp message: schools contacted, demos done, schools signed, cash spent, cash left, top 3 priorities, what you need from them this week</td><td>Rishi sends</td></tr>
+      <tr><td>Every month</td><td>1-hour review: numbers vs plan, budget, their intros, next month's asks</td><td>All three</td></tr>
+      <tr><td>Every quarter</td><td>Release the next tranche if milestones are met, review roles and the plan</td><td>All three</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>When they see numbers every week, they stop wondering whether you are serious, and they start offering help without being asked.</p>
+</section>
+
+<!-- 90 days -->
+<section>
+  <span class="eyebrow">Step 7</span>
+  <h2>The next 90 days</h2>
+  <p>Schools plan their budgets for the April session between October and January. This window matters more than any other part of the year.</p>
+  <div class="timeline">
+    <div class="step"><span class="when">By 1 Nov</span><div><h3>The meeting</h3><p>Hold the 90-minute meeting. Leave with dates for the agreement, registration and tranche 1.</p></div></div>
+    <div class="step"><span class="when">By 30 Nov</span><div><h3>Set up</h3><p>Agreement signed, company filed, tranche 1 received, bank account open. 50 schools contacted, 5 demo classes done. First intros from Nishant and Dheeraj.</p></div></div>
+    <div class="step"><span class="when">By 31 Dec</span><div><h3>Proof</h3><p>10+ demos done, 2–3 schools signed for a pilot or LOI, 1 mentor hired. Tranche 2 released.</p></div></div>
+    <div class="step"><span class="when">By 31 Jan</span><div><h3>Sold</h3><p>3–5 schools confirmed for the April 2027 session, with Jan–Feb pilots running. Tranche 3 released.</p></div></div>
+  </div>
+  <div class="note"><b>Focus rule:</b><p>Do not build more curriculum until schools are paying. What you have is enough to run demos and pilots. Spend your hours on selling, and improve the curriculum based on what schools ask for.</p></div>
+</section>
+
+<!-- Red flags -->
+<section>
+  <span class="eyebrow">Plan B</span>
+  <h2>When to change the structure</h2>
+  <p>Give the new setup 30 to 60 days. These signs mean they are well-wishers, not partners:</p>
+  <ul class="flags">
+    <li><strong>No signed agreement in 30 days,</strong> even after the draft is ready</li>
+    <li><strong>Tranche 1 delayed</strong> again and again without a clear reason</li>
+    <li><strong>Zero school intros in 60 days</strong> from either of them</li>
+    <li><strong>They want a large share but won't accept vesting</strong></li>
+  </ul>
+  <p>If that happens: stay friends, and give each of them a small stake only for what they actually put in (money or work done). Then either find a working co-founder for school sales and operations, or run lean on pilot revenue from the first schools. Keep any disagreement out of Vijay Hospital.</p>
+</section>
+
+<!-- Your side -->
+<section>
+  <span class="eyebrow">For you</span>
+  <h2>What you should change on your side</h2>
+  <ul>
+    <li>Pay yourself a small stipend from the budget. Running on zero leads to burnout, and burnout closed the first Revonix.</li>
+    <li>Hire one mentor as soon as tranche 1 lands. Hand over demos so you can spend your time selling.</li>
+    <li>Ask for help in specific terms every time: who, what, by when.</li>
+    <li>Judge the partners by delivered asks, not hours worked. Write down what each person delivered each month.</li>
+    <li>Prove you are serious with numbers, not with effort. The Monday update does this for you.</li>
+  </ul>
+</section>
+
+<footer>
+  This plan is based on what you shared. The budget figures are estimates; replace them with your real costs. Have Dheeraj confirm the company structure and agreement terms under Indian company law before signing. This is a founder-level guide, not legal or financial advice.
+</footer>
+
+</div>
+
+<script>
+document.getElementById('copyScript').addEventListener('click', function () {
+  var btn = this;
+  var text = Array.from(document.querySelectorAll('#script p')).map(function (p) { return p.textContent; }).join('\n\n');
+  var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy script'; }, 1600); };
+  var fallback = function () {
+    var range = document.createRange(); range.selectNodeContents(document.getElementById('script'));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    btn.textContent = 'Selected, press Ctrl+C';
+  };
+  try {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } catch (e) { fallback(); }
+});
+</script>

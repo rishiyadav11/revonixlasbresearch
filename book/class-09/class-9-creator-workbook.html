@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 9 Creator Workbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupMaker({
+  cls: 9, year: 2026, ages: "14–15", levelName: "Creator", certName: "Creator Level",
+  subject: "Product design &amp; full-stack web", defaultGear: "Gear 2 · AI as tutor",
+  coverTitle: "Full-Stack<br>Designer",
+  coverLine: "Interview real people, design in Figma, build with HTML, CSS and JavaScript, connect live APIs and databases, and ship a product on Demo Day.",
+  coverCards: [["persona", "Research it"], ["frame", "Design it"], ["rocket", "Ship it"]],
+  coverIcons: ["persona", "frame", "rocket"],
+  extraTrademarks: "Figma is a trademark of Figma, Inc. GitHub is a trademark of GitHub, Inc. Netlify is a trademark of Netlify, Inc. Supabase is a trademark of Supabase, Inc. Svelte and Alpine.js are open-source projects. Lighthouse is a Google project.",
+  backTitle: "Full-Stack Designer",
+  backLine: "I can find a real problem, design a solution with users, build it full-stack and ship it.",
+  blurb: "Class 9 opens the Creator level. Students run design-thinking sprints with real users, collect and chart data, build responsive and accessible sites, learn JavaScript and the DOM in depth, read code without AI, connect live APIs, prototype and user-test in Figma, build with components, add sign-in and a database, and ship a team capstone on Demo Day. The year ends with a portfolio case study.",
+  inside: [["interview", "Design thinking and user research"], ["sheet", "Survey data and charts"], ["layout", "Responsive, accessible layouts"], ["dom", "JavaScript, DOM and APIs"], ["database", "Components, auth and databases"], ["rocket", "Scrum, Demo Day and a case study"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["Design thinking", "JavaScript", "APIs", "Databases"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+WB.book.ansPer = 22;
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

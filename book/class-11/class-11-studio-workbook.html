@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 11 Studio Handbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="../shared/founder.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupFounder({
+  cls: 11, year: 2026, ages: "16–17", levelName: "Founder", certName: "Founder Level",
+  subject: "Studio work, client delivery &amp; startup basics", defaultGear: "Approved tools",
+  coverTitle: "Studio<br>Apprentice",
+  coverLine: "Join Revonix Studio. Learn how a real agency works, deliver projects for real clients under an adult Studio Lead, then talk to 30 people and test your own startup idea.",
+  motto: "Under-promise, over-deliver, write it down.",
+  stages: [
+    { name: "Apprentice", line: "Apr–Jul · learn the studio", upto: 2 },
+    { name: "Team member", line: "Aug–Nov · a paid project", upto: 6 },
+    { name: "PM + founder", line: "Dec–Mar · lead and pitch", upto: 99 },
+  ],
+  coverIcons: ["studio", "handshake", "rocket"],
+  extraTrademarks: "GitHub is a trademark of GitHub, Inc. Figma is a trademark of Figma, Inc. Netlify and Vercel are trademarks of their owners. SBI Youth Ideathon, ATL Marathon and the Conrad Challenge belong to their organisers. The Business Model Canvas is by Strategyzer (CC BY-SA). Blue Ocean Strategy is by W. Chan Kim and Renée Mauborgne.",
+  backTitle: "Studio Apprentice",
+  backLine: "I can deliver real work for a real client, run a project, and test whether an idea is worth building.",
+  blurb: "Class 11 opens the Founder level. Students join Revonix Studio, a supervised student agency where Revonix signs every contract and an adult Studio Lead owns client contact. They learn a professional team workflow, scoping and estimation, then deliver a real client project to handover. Later they lead a second project, run 30 problem interviews, test a startup idea and pitch at Demo Day. Nothing is graded on revenue.",
+  inside: [["studio", "Studio roles, rules and safeguarding"], ["pr", "Pull requests and code review"], ["estimate", "Scoping, estimating and proposals"], ["qa", "QA, launch and client handover"], ["interview", "30 problem interviews"], ["deck", "BMC, smoke test and Demo Day pitch"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["Real clients", "Teamwork", "QA &amp; launch", "Startup basics"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

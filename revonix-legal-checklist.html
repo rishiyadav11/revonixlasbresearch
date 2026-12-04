@@ -1,0 +1,351 @@
+<title>Revonix Legal Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a compliance register. Summary bar on top, then phases in filing order, each item a row with a status stamp. */
+:root {
+  --bg: #f3f5f3;
+  --surface: #ffffff;
+  --fg: #17211d;
+  --muted: #5b6862;
+  --line: #d6ded9;
+  --accent: #1d5c4a;
+  --accent-soft: #e1eee8;
+  --p1: #9a5a00;
+  --p1-soft: #fbefdc;
+  --doing: #2a5ea8;
+  --doing-soft: #e3ecf8;
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614; --surface: #17201d; --fg: #e3eae6; --muted: #98a69f; --line: #29342f;
+    --accent: #6cc4a4; --accent-soft: #173029; --p1: #e7a94e; --p1-soft: #33270f;
+    --doing: #7fa8e6; --doing-soft: #1a2638; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614; --surface: #17201d; --fg: #e3eae6; --muted: #98a69f; --line: #29342f;
+  --accent: #6cc4a4; --accent-soft: #173029; --p1: #e7a94e; --p1-soft: #33270f;
+  --doing: #7fa8e6; --doing-soft: #1a2638; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 36px 80px;
+}
+.wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 2.7rem); font-weight: 800; letter-spacing: -0.015em; }
+h2 { font-size: 1.35rem; font-weight: 800; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+header { display: grid; gap: 12px; }
+.meta { color: var(--muted); }
+
+.summary { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.sum-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.big { font: 800 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.track { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+.sync { font-size: 0.88rem; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 0.88rem var(--font-body); padding: 6px 12px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip:focus-visible, .stamp:focus-visible, .more:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.note-box { border-left: 3px solid var(--p1); background: var(--p1-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; display: grid; gap: 6px; }
+.note-box b { color: var(--p1); }
+
+.phase { display: grid; gap: 12px; }
+.phase-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+.phase-count { font: 500 0.85rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.phase-intro { color: var(--muted); font-size: 0.95rem; }
+
+.item { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.item[data-state="done"] .title { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+.stamp {
+  font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 9px 8px; border-radius: 6px; border: 1.5px dashed var(--muted); color: var(--muted);
+  background: transparent; cursor: pointer; align-self: start; text-align: center;
+}
+.stamp[data-state="doing"] { border-style: solid; border-color: var(--doing); color: var(--doing); background: var(--doing-soft); }
+.stamp[data-state="done"] { border-style: solid; border-color: var(--accent); color: var(--surface); background: var(--accent); }
+.stamp[data-state="na"] { border-style: solid; color: var(--muted); background: var(--bg); }
+.stamp:disabled { cursor: default; }
+.body { display: grid; gap: 6px; min-width: 0; }
+.title { font-weight: 600; font-size: 1.02rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 500 0.72rem/1.5 var(--font-mono); padding: 1px 7px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+.tag.p1 { background: var(--p1-soft); border-color: transparent; color: var(--p1); }
+.tag.owner { color: var(--accent); }
+.detail { font-size: 0.95rem; }
+.more { justify-self: start; font: 500 0.85rem var(--font-body); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.docs { font-size: 0.93rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.docs ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; }
+.docs a { color: var(--accent); }
+textarea {
+  width: 100%; box-sizing: border-box; min-height: 38px; resize: vertical; font: 0.92rem/1.4 var(--font-body);
+  color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
+}
+@media (max-width: 560px) { .item { grid-template-columns: 1fr; gap: 8px; } .stamp { justify-self: start; min-width: 110px; } }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.num { font-family: var(--font-mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Revonix Labs Pvt Ltd · Legal &amp; compliance register · Oct 2026</span>
+    <h1>Revonix Legal Checklist</h1>
+    <p class="meta">Everything Dheeraj needs to complete so Revonix is set up correctly, recognised as a startup, and safe to work inside schools. Tap a status stamp to move an item: To do → In progress → Done → Not needed. Progress is shared, so Rishi and Dheeraj see the same list.</p>
+  </header>
+
+  <div class="summary">
+    <div class="sum-top"><span class="big" id="doneCount">0 / 0</span><span>items done</span><span class="sync" id="sync">Loading saved progress…</span></div>
+    <div class="track"><i id="bar"></i></div>
+    <div class="filters" role="group" aria-label="Filter items">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" id="f-p1" data-f="p1" aria-pressed="false">First 30 days</button>
+      <button class="chip" id="f-open" data-f="open" aria-pressed="false">Not done</button>
+      <button class="chip" id="f-rishi" data-f="rishi" aria-pressed="false">Rishi's items</button>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <b>Before Dheeraj takes a role in the company</b>
+    <p>As a practising CA and advocate, Dheeraj should check ICAI and Bar Council of India rules for himself. A practising professional can usually hold shares and be a non-executive director, but not an executive or whole-time one. He also cannot be the company's statutory auditor, so Revonix needs a separate, independent CA for the audit.</p>
+  </div>
+
+  <div id="phases"></div>
+
+  <section class="phase">
+    <div class="phase-head"><h2>Rough costs for year 1</h2></div>
+    <p class="phase-intro">Government fees only, approximate, and they change. Dheeraj should confirm current amounts. Professional fees are separate and as agreed among the partners.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Item</th><th>Approx. cost</th></tr></thead>
+      <tbody>
+        <tr><td>Digital signatures (DSC), 3 directors</td><td class="num">₹4,500–7,500</td></tr>
+        <tr><td>Company incorporation, SPICe+ (authorised capital up to ₹15 lakh)</td><td class="num">₹0 govt fee + Haryana stamp duty</td></tr>
+        <tr><td>GST, Udyam, DPIIT, Startup Haryana, GeM registration</td><td class="num">₹0</td></tr>
+        <tr><td>Trademark, per class (startup / MSME e-filing rate)</td><td class="num">₹4,500 each</td></tr>
+        <tr><td>Copyright registration, per literary work</td><td class="num">₹500 each</td></tr>
+        <tr><td>Statutory audit (independent CA), yearly</td><td class="num">₹10,000–25,000</td></tr>
+        <tr><td>Police verification of mentors</td><td class="num">Small fee per person</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>Prepared for Revonix Labs from general Indian startup requirements as of October 2026. Laws, fees and portals change; Dheeraj should verify each item against the current rules before filing. This list is a working checklist, not legal advice.</footer>
+</div>
+
+<script>
+const ITEMS = [
+  { phase: "Before filing", intro: "Week 1. Decide and collect everything the incorporation form needs.", items: [
+    { id: "a1", p1: 1, owner: "Rishi", title: "Hand Dheeraj the KYC and office documents", detail: "Dheeraj cannot start until these are with him.",
+      docs: ["PAN, Aadhaar, passport-size photo of each director (Rishi, Nishant, Dheeraj)", "Address proof of each director: bank statement or utility bill, not older than 2 months", "Personal email and mobile number of each director", "Registered office: rent agreement or ownership proof, NOC from owner, latest electricity or water bill", "Agreed shareholding (e.g. 65 / 25 / 10) and capital amounts", "Revonix logo file and a one-page business description"] },
+    { id: "a2", p1: 1, owner: "Dheeraj", title: "Check name availability and trademark conflicts for \"Revonix\"", detail: "Search the MCA name database and the IP India trademark register in classes 9, 16, 28, 41 and 42 before filing, so the company name is not challenged later.",
+      docs: ["<a href=\"https://www.mca.gov.in\" target=\"_blank\" rel=\"noopener\">mca.gov.in</a> name check", "<a href=\"https://ipindia.gov.in\" target=\"_blank\" rel=\"noopener\">ipindia.gov.in</a> public trademark search"] },
+    { id: "a3", p1: 1, owner: "Dheeraj", title: "Get Class 3 digital signatures (DSC) for all directors", detail: "Needed to sign the incorporation forms and every MCA filing after that." },
+    { id: "a4", p1: 1, owner: "Dheeraj", title: "Draft a one-page founders' term sheet and get it signed", detail: "Shareholding, vesting, Nishant's funding tranches, roles and decision rights. Signing this before incorporation means the Articles of Association can be written to match it." },
+    { id: "a5", p1: 1, owner: "Dheeraj", title: "Confirm his own director eligibility under ICAI and Bar Council rules", detail: "Decide whether Dheeraj is a non-executive director or a shareholder only, and record it." },
+  ]},
+  { phase: "Incorporation", intro: "Weeks 2 to 4. Form Revonix Labs Private Limited and complete the first-month formalities.", items: [
+    { id: "b1", p1: 1, owner: "Dheeraj", title: "File SPICe+ (INC-32) with e-MoA, e-AoA and AGILE-PRO-S", detail: "One integrated filing on the MCA portal. It gives the company its CIN, PAN, TAN and director DINs, and can also apply for GST, EPFO and ESIC and open the bank account.",
+      docs: ["INC-32 SPICe+ Part A (name) and Part B", "INC-33 e-MoA: objects should cover STEM education, robotics labs, curriculum, training, kit sales, software", "INC-34 e-AoA: include share transfer restrictions, right of first refusal and vesting/leaver clauses from the SHA", "INC-35 AGILE-PRO-S", "Output to keep: Certificate of Incorporation, PAN, TAN"] },
+    { id: "b2", p1: 1, owner: "Nishant", title: "Open the company current account", detail: "Separate from Vijay Hospital and from personal accounts. Decide signatories (for example any one up to ₹50,000, two above that)." },
+    { id: "b3", p1: 1, owner: "Dheeraj", title: "Hold the first board meeting within 30 days", detail: "Pass resolutions for bank signatories, auditor appointment, share certificates, statutory registers, and Rishi's appointment as Managing Director or CEO with his stipend." },
+    { id: "b4", p1: 1, owner: "Dheeraj", title: "Appoint an independent first statutory auditor within 30 days", detail: "Must be a CA who is not a director or shareholder, so not Dheeraj. File ADT-1." },
+    { id: "b5", owner: "Dheeraj", title: "File INC-20A (commencement of business) within 180 days", detail: "Only after every subscriber has paid their share money into the company account. Missing this leads to penalties and can get the company struck off." },
+    { id: "b6", owner: "Dheeraj", title: "Issue share certificates within 60 days and set up statutory registers", detail: "Pay stamp duty on the certificates (Haryana e-stamp). Keep the register of members, register of directors, and minutes books." },
+    { id: "b7", owner: "Rishi", title: "Update letterhead, invoices, website and email signature", detail: "Show the company name, CIN, registered office address, phone and email, as the Companies Act requires." },
+  ]},
+  { phase: "Tax and business registrations", intro: "Month 2. Registrations needed to bill schools and employ people.", items: [
+    { id: "c1", p1: 1, owner: "Dheeraj", title: "Register for GST", detail: "Training programmes for private schools are likely taxable (usually 18%) and kit sales are goods. Buying or selling goods across states needs GST registration whatever the turnover. Dheeraj should confirm the SAC/HSN codes and whether any education exemption applies to each service." },
+    { id: "c2", owner: "Dheeraj", title: "Get Udyam (MSME) registration", detail: "Free. Gives protection on late payments (buyers must pay within 45 days), priority lending, and is often asked for in tenders.", docs: ["<a href=\"https://udyamregistration.gov.in\" target=\"_blank\" rel=\"noopener\">udyamregistration.gov.in</a>"] },
+    { id: "c3", owner: "Dheeraj", title: "Register or file intimation under the Haryana Shops and Commercial Establishments Act", detail: "For the office. Confirm the current employee threshold and whether registration or intimation applies." },
+    { id: "c4", owner: "Dheeraj", title: "Set up TDS deductions and returns", detail: "TDS on salaries, professional fees, rent and contractors. Deposit by the 7th of the next month and file quarterly returns." },
+    { id: "c5", owner: "Dheeraj", title: "Register for EPF and ESIC when thresholds are reached", detail: "EPF at 20 employees, ESIC at 10 employees (Haryana is covered). Track headcount, including mentors on payroll." },
+    { id: "c6", owner: "Dheeraj", title: "Get an Import Export Code (IEC), only if importing kits directly", detail: "Not needed if you buy components from Indian distributors." },
+  ]},
+  { phase: "Startup recognition and benefits", intro: "Months 2 to 3. Recognition that unlocks tax benefits, fee discounts and government school business.", items: [
+    { id: "d1", p1: 1, owner: "Dheeraj", title: "Apply for DPIIT Startup India recognition", detail: "Free. Gives 80% off patent fees, reduced trademark fees, self-certification under labour and environment laws, and relaxed government procurement rules (no prior turnover or experience needed). It is the gateway to the 80-IAC tax holiday and Startup Haryana.",
+      docs: ["Certificate of Incorporation and company PAN", "Director details", "Short write-up on the innovation: in-school robotics and innovation labs, project-based curriculum, Demo Day model", "Pitch deck, website, or a short video", "Proof of work: partner school photos, student projects, results", "Any trademark or copyright applications", "<a href=\"https://www.startupindia.gov.in\" target=\"_blank\" rel=\"noopener\">startupindia.gov.in</a>"] },
+    { id: "d2", owner: "Dheeraj", title: "Apply for the Section 80-IAC income tax exemption", detail: "After DPIIT recognition, apply to the Inter-Ministerial Board (Form 1). If approved, 100% of profits are tax-free for any 3 of the first 10 years. Open to companies incorporated before 1 April 2030." },
+    { id: "d3", owner: "Dheeraj", title: "Register with Startup Haryana", detail: "State startup policy incentives. Usually needs DPIIT recognition first. Check which incentives are open in 2026-27." },
+    { id: "d4", owner: "Dheeraj", title: "Register as a seller on GeM", detail: "Government e-Marketplace, the route to sell to government schools, PM SHRI schools and Atal Tinkering Lab buyers. Mark Revonix as a DPIIT startup.", docs: ["<a href=\"https://gem.gov.in\" target=\"_blank\" rel=\"noopener\">gem.gov.in</a>"] },
+    { id: "d5", owner: "Rishi", title: "Check Startup India Seed Fund and incubator programmes", detail: "Optional. Grants or seed money through recognised incubators, if a scheme is open. Not a legal requirement." },
+  ]},
+  { phase: "Intellectual property", intro: "Protect the brand and the curriculum, which is most of what Revonix owns.", items: [
+    { id: "e1", p1: 1, owner: "Dheeraj", title: "Assign Rishi's existing IP to the company", detail: "A signed IP assignment deed moving the curriculum, books, lesson plans, logo, website, content and any code Rishi created before incorporation into the company. Without this, the company does not legally own its main asset." },
+    { id: "e2", p1: 1, owner: "Dheeraj", title: "File the \"Revonix\" trademark (word and logo)", detail: "File in the company's name at the startup/MSME rate. Class 41 (education and training) first, then 9 (kits and software), 16 (printed books and material), 28 (educational kits), 42 (software platform)." },
+    { id: "e3", owner: "Dheeraj", title: "Register copyright for the core curriculum and books", detail: "Optional, because copyright exists automatically, but registration is strong evidence if someone copies the curriculum." },
+    { id: "e4", owner: "Rishi", title: "Move the domain, social accounts and Google Business Profile to company ownership", detail: "Company email as owner, with at least two admins." },
+  ]},
+  { phase: "Founders and investment", intro: "The paperwork that protects the partnership.", items: [
+    { id: "f1", p1: 1, owner: "Dheeraj", title: "Shareholders' Agreement (SHA)", detail: "Roles, vesting (4 years, 1-year cliff), good and bad leaver buyback, Nishant's funding schedule and what happens if a tranche is missed, reserved matters that need all three, deadlock rule, right of first refusal, tag-along and drag-along, information rights, founder stipends. Mirror the key clauses in the Articles." },
+    { id: "f2", p1: 1, owner: "Dheeraj", title: "Paperwork for Nishant's money", detail: "As equity: an offer letter (PAS-4), board and shareholder resolutions, return of allotment (PAS-3) within 15 days, and a registered valuer's report if shares are issued at a premium. A rights issue can be simpler once he is already a shareholder. As a loan: a loan agreement plus his declaration that the money is not borrowed, reported in DPT-3 every year." },
+    { id: "f3", owner: "Dheeraj", title: "Founder confidentiality, non-compete and non-solicit undertakings", detail: "Each founder signs. Covers curriculum, school contacts and pricing." },
+    { id: "f4", owner: "Dheeraj", title: "Appointment letters for directors and Rishi's MD/CEO terms", detail: "Duties, stipend, and when the stipend can change." },
+    { id: "f5", owner: "Dheeraj", title: "Keep Revonix separate from Vijay Hospital", detail: "No shared accounts, loans or guarantees between the two. Any transaction with a director's other business is approved and recorded as a related-party transaction." },
+  ]},
+  { phase: "School and customer contracts", intro: "Templates Rishi can use for every school without calling Dheeraj each time.", items: [
+    { id: "g1", p1: 1, owner: "Dheeraj", title: "School MoU / service agreement template", detail: "Scope and class coverage, fees and payment schedule, term and renewal, who owns the lab kits, damage and replacement, the school's duties (room, power, timetable slots), mentor replacement, curriculum IP stays with Revonix, no poaching of mentors, confidentiality, cap on liability, termination, arbitration seated in Narnaul or Rewari." },
+    { id: "g2", p1: 1, owner: "Dheeraj", title: "Pilot agreement or letter of intent (LOI) template", detail: "A short version for the January to February pilots before the April 2027 session." },
+    { id: "g3", owner: "Dheeraj", title: "Quotation, proposal and GST invoice formats", detail: "With payment terms, bank details and GST breakdown." },
+    { id: "g4", owner: "Dheeraj", title: "Kit sale terms and warranty", detail: "Warranty period, returns, battery and electrical safety warnings, age suitability." },
+    { id: "g5", owner: "Dheeraj", title: "Terms for competitions and events", detail: "Young Inventor Challenge and Demo Day: eligibility, prizes, who owns entries, and parent consent to publish." },
+    { id: "g6", owner: "Dheeraj", title: "Referral agreement for schools that refer other schools", detail: "Referral reward, when it is paid, and tax treatment." },
+  ]},
+  { phase: "People and child safety", intro: "Revonix staff work with children inside schools. This is the area where a mistake hurts most.", items: [
+    { id: "h1", p1: 1, owner: "Dheeraj", title: "Mentor employment contract and part-time consultant agreement", detail: "IP assignment, confidentiality, non-solicit of schools, code of conduct, notice period, and the right to remove a mentor immediately for a child-safety breach." },
+    { id: "h2", p1: 1, owner: "Rishi", title: "Police verification and background check for every mentor", detail: "Completed before anyone enters a school. Keep copies on file; schools and CBSE inspections may ask for them." },
+    { id: "h3", p1: 1, owner: "Dheeraj", title: "Child safeguarding policy (POCSO-aligned)", detail: "No mentor alone with a child behind closed doors, a code of conduct, a reporting process and named contact, mandatory reporting duty, and training for every mentor." },
+    { id: "h4", owner: "Dheeraj", title: "Parent consent form for photos and videos", detail: "The marketing plan uses student reels and Demo Day clips. Get written parent consent through the school before publishing any child's face, name or project." },
+    { id: "h5", owner: "Dheeraj", title: "Data protection setup under the DPDP Act 2023 and DPDP Rules", detail: "Student data needs verifiable parental consent. Add a privacy notice, limit what is collected, set retention periods and a breach process. Most obligations apply from 2027, so build this in now." },
+    { id: "h6", owner: "Dheeraj", title: "Offer letter, internship letter and HR policy", detail: "Leave, conduct, travel reimbursement. Appointment letters are required under the labour codes." },
+    { id: "h7", owner: "Dheeraj", title: "POSH policy", detail: "Write the policy now. An Internal Committee is mandatory once Revonix has 10 or more employees." },
+    { id: "h8", owner: "Rishi", title: "Lab safety SOP, incident register and insurance", detail: "Rules for soldering, batteries, power tools and 3D printers, a first-aid kit at every lab, an incident log, and a quote for public liability insurance covering lab sessions." },
+    { id: "h9", owner: "Dheeraj", title: "Website legal pages", detail: "Privacy policy, terms of use, refund and cancellation policy, and a consent line on the demo and careers forms." },
+  ]},
+  { phase: "Ongoing compliance calendar", intro: "Recurring work after setup. Missing these leads to late fees.", items: [
+    { id: "j1", owner: "Dheeraj", title: "Monthly: GST returns and TDS deposit", detail: "GSTR-1 and GSTR-3B monthly, or quarterly under QRMP. TDS deposited by the 7th." },
+    { id: "j2", owner: "Dheeraj", title: "Quarterly: TDS returns", detail: "Forms 24Q (salaries) and 26Q (others)." },
+    { id: "j3", owner: "Dheeraj", title: "Half-yearly: board meetings and MSME-1", detail: "A small company needs at least one board meeting in each half of the year, at least 90 days apart. File MSME-1 if any MSME supplier is unpaid beyond 45 days." },
+    { id: "j4", owner: "Dheeraj", title: "Yearly by 30 June: DPT-3", detail: "Return of deposits and outstanding loans, including any loan from Nishant." },
+    { id: "j5", owner: "Dheeraj", title: "Yearly by 30 September: AGM and DIR-3 KYC", detail: "Annual general meeting with audited accounts, and KYC for every director." },
+    { id: "j6", owner: "Dheeraj", title: "After the AGM: AOC-4 and MGT-7A", detail: "Financial statements within 30 days and the annual return within 60 days of the AGM." },
+    { id: "j7", owner: "Dheeraj", title: "Yearly by 31 October: income tax return (ITR-6) and statutory audit", detail: "The audit must be finished before the ITR is filed." },
+  ]},
+];
+
+const ORDER = ["todo", "doing", "done", "na"];
+const LABEL = { todo: "To do", doing: "In progress", done: "Done", na: "Not needed" };
+const state = {};        // id -> {state, note}
+let db = null, canWrite = true, filter = "all";
+const all = ITEMS.flatMap(p => p.items);
+
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+function render() {
+  const root = document.getElementById("phases");
+  root.innerHTML = "";
+  ITEMS.forEach(ph => {
+    const shown = ph.items.filter(visible);
+    if (!shown.length) return;
+    const done = ph.items.filter(i => ["done", "na"].includes(st(i.id))).length;
+    const sec = document.createElement("section");
+    sec.className = "phase";
+    sec.innerHTML = `<div class="phase-head"><h2>${esc(ph.phase)}</h2><span class="phase-count">${done} / ${ph.items.length} complete</span></div><p class="phase-intro">${esc(ph.intro)}</p>`;
+    shown.forEach(it => sec.appendChild(row(it)));
+    root.appendChild(sec);
+  });
+  const total = all.length, done = all.filter(i => ["done", "na"].includes(st(i.id))).length;
+  document.getElementById("doneCount").textContent = `${done} / ${total}`;
+  document.getElementById("bar").style.width = (100 * done / total) + "%";
+}
+
+function st(id) { return (state[id] && state[id].state) || "todo"; }
+function visible(it) {
+  if (filter === "p1") return !!it.p1;
+  if (filter === "open") return !["done", "na"].includes(st(it.id));
+  if (filter === "rishi") return it.owner === "Rishi";
+  return true;
+}
+
+function row(it) {
+  const s = st(it.id);
+  const el = document.createElement("div");
+  el.className = "item"; el.dataset.state = s;
+  const btn = document.createElement("button");
+  btn.className = "stamp"; btn.id = "stamp-" + it.id; btn.dataset.state = s; btn.textContent = LABEL[s];
+  btn.setAttribute("aria-label", `Status: ${LABEL[s]}. Change status of ${it.title}`);
+  btn.disabled = !canWrite;
+  btn.addEventListener("click", () => cycle(it.id));
+  const body = document.createElement("div");
+  body.className = "body";
+  body.innerHTML = `<div class="title">${esc(it.title)}</div>
+    <div class="tags">${it.p1 ? '<span class="tag p1">First 30 days</span>' : ""}<span class="tag owner">${esc(it.owner)}</span></div>
+    <p class="detail">${esc(it.detail)}</p>`;
+  if (it.docs) {
+    const more = document.createElement("button");
+    more.className = "more"; more.id = "more-" + it.id; more.textContent = "Documents and links";
+    const box = document.createElement("div");
+    box.className = "docs"; box.hidden = true;
+    box.innerHTML = "<ul>" + it.docs.map(d => `<li>${d}</li>`).join("") + "</ul>";
+    more.addEventListener("click", () => { box.hidden = !box.hidden; });
+    body.append(more, box);
+  }
+  const ta = document.createElement("textarea");
+  ta.id = "note-" + it.id; ta.rows = 1; ta.placeholder = canWrite ? "Add a note: date filed, reference number, what is pending" : "";
+  ta.value = (state[it.id] && state[it.id].note) || "";
+  ta.readOnly = !canWrite;
+  if (!canWrite && !ta.value) ta.hidden = true;
+  ta.addEventListener("change", () => save(it.id, { note: ta.value.trim() }));
+  body.appendChild(ta);
+  el.append(btn, body);
+  return el;
+}
+
+function cycle(id) {
+  const next = ORDER[(ORDER.indexOf(st(id)) + 1) % ORDER.length];
+  save(id, { state: next });
+}
+
+const pending = {};
+async function save(id, patch) {
+  state[id] = Object.assign({ state: "todo", note: "" }, state[id], patch);
+  render();
+  if (!db) { try { localStorage.setItem("revonix-legal", JSON.stringify(state)); } catch (e) {} return; }
+  if (pending[id]) await pending[id];
+  const body = { state: state[id].state, note: state[id].note || "", updatedAt: new Date().toISOString() };
+  pending[id] = db.collection("status").doc(id).set(body).catch(e => {
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync("You can view this list but not change it."); render(); }
+    else setSync("Could not save that change. Check your connection and try again.");
+  });
+  await pending[id]; pending[id] = null;
+}
+
+function setSync(t) { document.getElementById("sync").textContent = t; }
+
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  filter = c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  render();
+}));
+
+render();
+
+(async () => {
+  try { db = window.claude ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) {
+    try { Object.assign(state, JSON.parse(localStorage.getItem("revonix-legal") || "{}")); } catch (e) {}
+    setSync("Progress is saved on this device only.");
+    render(); return;
+  }
+  try {
+    const user = await window.claude.use("user");
+    const w = user ? await user.can("data.write") : null;
+    if (w === false) canWrite = false;
+  } catch (e) {}
+  setSync(canWrite ? "Shared progress. Changes save automatically." : "You can view this list but not change it.");
+  db.collection("status").onSnapshot(snap => {
+    snap.docs.forEach(d => { if (d.exists) state[d.id] = d.data(); });
+    snap.docChanges().forEach(ch => { if (ch.type === "removed") delete state[ch.doc.id]; });
+    if (!document.activeElement || document.activeElement.tagName !== "TEXTAREA") render();
+  }, () => setSync("Live sync stopped. Reload the page to see the latest progress."));
+})();
+</script>

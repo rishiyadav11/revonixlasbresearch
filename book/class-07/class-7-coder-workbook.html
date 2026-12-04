@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 7 Coder Workbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupMaker({
+  cls: 7, year: 2026, ages: "12–13", levelName: "Coder", certName: "Builder-7",
+  subject: "JavaScript, apps &amp; Arduino",
+  coverTitle: "Coder<br>Workbook",
+  coverLine: "Write real JavaScript, build apps that remember, and program Arduino gadgets that sense and react.",
+  coverIcons: ["web", "phone", "arduino"],
+  extraTrademarks: "Arduino is a trademark of Arduino SA. Wokwi is a product of CodeMagic LTD. MIT App Inventor is a project of MIT. Teachable Machine is a Google project.",
+  backTitle: "Coder",
+  backLine: "I can write real code in JavaScript and C++, debug it, and explain every line.",
+  blurb: "In Class 7, children move from blocks to real code. They write JavaScript that makes web pages react, use if/else, arrays, loops and functions, debug with error messages and a debug journal, build an App Inventor app that remembers data, and program Arduino traffic lights, parking sensors and smart dustbin lids in C++. AI help is allowed, the honest way: write it first, then ask, and keep a log.",
+  inside: [["web", "JavaScript, the DOM and events"], ["chart", "Logic, arrays, loops and functions"], ["question", "Debugging like a professional"], ["phone", "Apps that remember with TinyDB"], ["arduino", "Arduino C++: lights, buttons, knobs"], ["ultrasonic", "Sensors, servos and a data capstone"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["JavaScript", "Apps", "Arduino", "Data"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

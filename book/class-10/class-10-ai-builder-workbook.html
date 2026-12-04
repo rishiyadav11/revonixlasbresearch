@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 10 Creator Workbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script src="../shared/lineart-c7.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupMaker({
+  cls: 10, year: 2026, ages: "15–16", levelName: "Creator", certName: "Creator Level",
+  subject: "Building with AI", defaultGear: "Gear 2 · Tutor", coverDark: true,
+  coverTitle: "AI Product<br>Builder",
+  coverLine: "Call language models from your own code, shape them with prompts and JSON, ground them in real documents, test them for truth and fairness, and ship one AI tool that real people use.",
+  coverCards: [["chip", "Build with AI"], ["shield", "Test it honestly"], ["users", "Ship to real users"]],
+  coverIcons: ["chip", "shield", "users"],
+  extraTrademarks: "Netlify is a trademark of Netlify, Inc. Supabase is a trademark of Supabase, Inc. GitHub is a trademark of GitHub, Inc. Figma is a trademark of Figma, Inc. NCERT and CBSE materials belong to their owners. ATL Marathon is an Atal Innovation Mission programme. Technovation is a programme of Technovation.",
+  backTitle: "AI Product Builder",
+  backLine: "I can turn a real problem into a working AI tool, explain every line of it, and prove it helps real people safely.",
+  blurb: "Class 10 completes the Creator level, planned around the board exams. Students learn how language models work, call them safely through the Revonix AI Gateway from their own server functions, design system prompts and validated JSON output, build vision and multi-step tools, ground answers in real documents with simple RAG, evaluate their tool for accuracy, bias and hallucination, and ship a capstone to at least ten real users. The capstone doubles as evidence for the CBSE 417 AI project.",
+  inside: [["chip", "How LLMs work, tokens and prompts"], ["braces", "Serverless functions and JSON output"], ["camera", "Vision and chained AI flows"], ["docs", "Grounded answers with sources (RAG)"], ["shield", "Evaluation, red-teaming and privacy"], ["users", "Real users, Demo Day and a 417 viva"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["LLMs", "JSON", "RAG", "Responsible AI"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+WB.book.ansPer = 22;
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

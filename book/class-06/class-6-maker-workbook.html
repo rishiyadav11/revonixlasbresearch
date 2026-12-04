@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 6 Maker Workbook · Revonix Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../shared/workbook.css">
+<link rel="stylesheet" href="../shared/maker.css">
+<link rel="stylesheet" href="../shared/revonix-builder.css">
+</head>
+<body>
+<script src="../shared/lineart.js"></script>
+<script src="../shared/lineart-more.js"></script>
+<script src="../shared/lineart-c4.js"></script>
+<script src="../shared/lineart-c5.js"></script>
+<script>LA.sound = LA.speaker; LA.happy = LA.smile;</script>
+<script src="../shared/wb-engine.js"></script>
+<script src="../shared/book-parts.js"></script>
+<script src="../shared/maker.js"></script>
+<script src="units/units-a.js"></script>
+<script src="units/units-b.js"></script>
+<script src="units/read.js"></script>
+<script src="photos/credits.js"></script>
+<script src="../shared/photo-cover.js"></script>
+<script>
+setupMaker({
+  cls: 6, year: 2026, ages: "11–12", levelName: "Maker", certName: "Builder-6",
+  subject: "Web, apps &amp; electronics",
+  coverTitle: "Maker<br>Workbook",
+  coverLine: "Hand-write real web pages, build phone apps, and wire gadgets that sense the world. One mission at a time.",
+  coverIcons: ["web", "phone", "microbit"],
+  extraTrademarks: "micro:bit is a trademark of the Micro:bit Educational Foundation. MIT App Inventor is a project of MIT. Tinkercad is a product of Autodesk. MakeCode is a Microsoft project.",
+  backTitle: "Maker",
+  backLine: "I can build a website, an app and a gadget, and explain every line I wrote.",
+  blurb: "Class 6 is the first year of the Builder level. Children hand-write HTML and style it with CSS, build a 3-page website, make a 2-screen phone app in App Inventor, wire safe LED circuits, and build micro:bit gadgets that sense heat and light. They finish by solving one real problem three ways: with a gadget, an app and a web page. Each page is a short mission with XP to earn.",
+  inside: [["web", "HTML by hand: tags, lists, images, links"], ["palette", "CSS: colours, fonts, the box model"], ["phone", "Phone apps with App Inventor"], ["bulb", "Safe circuits, LEDs and resistors"], ["microbit", "micro:bit gadgets with sensors"], ["chatbot", "Using AI help honestly"]],
+  coverPhoto: "photos/cover.jpg",
+  coverChips: ["HTML &amp; CSS", "Apps", "Circuits", "micro:bit"],
+});
+/* One Revonix look for every class: standard page header, photo openers and photo cover. */
+delete WB.book.head; delete WB.book.opener;
+photoCover();
+render();
+</script>
+</body>
+</html>

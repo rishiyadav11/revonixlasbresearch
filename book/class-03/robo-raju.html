@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robo Raju Follows the Steps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700&display=swap">
+<style>
+/* A4 landscape picture book: illustration on top, story band below */
+:root{
+  --paper:#fffaf0; --ink:#3a2a1e; --soft:#7a6656; --sun:#ffb627; --mango:#f59a23; --leaf:#5a9e5a;
+  --sky:#cfe9f7; --blush:#f7c6b5; --brand:#e2572b;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,sans-serif;
+}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9e2d4;color:var(--ink);font-family:var(--body)}
+.page{width:297mm;height:210mm;margin:12px auto;background:var(--paper);position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(60,40,20,.18);break-after:page;display:flex;flex-direction:column}
+.page:last-child{break-after:auto}
+@media print{html,body{background:var(--paper)}.page{margin:0;box-shadow:none}}
+.art{flex:1;position:relative;min-height:0}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.band{height:62mm;padding:6mm 16mm 9mm;display:grid;grid-template-columns:1fr 70mm;gap:10mm;align-items:center;
+  background:linear-gradient(#fffaf0,#fff4e0);border-top:3px dashed #f3d7a8}
+.story{font-family:var(--display);font-size:17pt;line-height:1.25;font-weight:600;margin:0}
+.hindi{font-family:var(--display);font-size:14pt;color:var(--brand);margin:2mm 0 0;font-weight:700}
+.learn{background:#fff;border:2px solid #f3d7a8;border-radius:14px;padding:4mm 5mm;font-size:11pt;line-height:1.35}
+.learn b{display:block;font-family:var(--display);color:var(--leaf);font-size:12.5pt;margin-bottom:1mm;letter-spacing:.02em}
+.pno{position:absolute;bottom:3mm;right:8mm;font-family:var(--display);font-weight:800;color:#d9b88a;font-size:11pt}
+.foot{position:absolute;bottom:3mm;left:16mm;font-size:8.5pt;color:#c4a57c}
+/* cover */
+.cover .title{position:absolute;top:10mm;left:0;right:0;text-align:center}
+.cover h1{font-family:var(--display);font-size:46pt;line-height:1;margin:0;color:var(--ink);text-shadow:0 3px 0 #fff}
+.cover h1 span{color:var(--brand)}
+.cover .sub{font-family:var(--display);font-size:16pt;color:var(--brand);margin-top:2mm;font-weight:700}
+.cover .badge{position:absolute;bottom:9mm;left:50%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:2.5mm 7mm;
+  font-family:var(--display);font-weight:700;font-size:12pt;box-shadow:0 2px 0 #f3d7a8;white-space:nowrap}
+/* activity */
+.act{padding:12mm 16mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:7mm 9mm;height:100%}
+.stone{width:9mm;height:7mm;background:#9b948a;border-radius:50% 45% 40% 55%;box-shadow:inset -2px -2px 0 #7d766c}
+.act h2{font-family:var(--display);font-size:30pt;margin:0 0 2mm;color:var(--brand);grid-column:1/-1}
+.card{background:#fff;border:2.5px solid #f3d7a8;border-radius:18px;padding:6mm}
+.card h3{font-family:var(--display);margin:0 0 3mm;font-size:15pt}
+.row{display:flex;align-items:center;gap:4mm;margin:2.6mm 0;font-size:13pt}
+.box{width:11mm;height:11mm;border:2.5px solid var(--mango);border-radius:8px;flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,15mm);grid-template-rows:repeat(4,15mm);gap:1.5mm;margin:2mm 0 3mm}
+.grid div{background:#eaf6ea;border-radius:6px;display:grid;place-items:center;font-size:20pt}
+.arrows{display:flex;gap:3mm;flex-wrap:wrap}
+.arrows span{width:11mm;height:11mm;border:2.5px dashed var(--leaf);border-radius:8px}
+</style>
+</head>
+<body>
+
+<script>
+/* ---------- tiny illustration kit (watercolor-ish vector) ---------- */
+const SKIN="#a8673f", SKIN_D="#8d5332", HAIR="#1f1a17";
+const defs=`<defs>
+ <filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+ <filter id="wash"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="28"/><feGaussianBlur stdDeviation="6"/></filter>
+ <pattern id="kurta" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e9b52f"/><circle cx="4" cy="4" r="1.8" fill="#fff8e6"/><circle cx="11" cy="10" r="1.4" fill="#fff8e6"/></pattern>
+ <pattern id="durrie" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#d9734a"/><rect y="8" width="40" height="4" fill="#f2c14e"/><path d="M0 2h40M0 18h40" stroke="#7a3b2a" stroke-width="2"/></pattern>
+</defs>`;
+
+function face(cx,cy,r,mood){
+  const eyes=`<circle cx="${cx-r*.35}" cy="${cy-r*.05}" r="${r*.09}" fill="${HAIR}"/><circle cx="${cx+r*.35}" cy="${cy-r*.05}" r="${r*.09}" fill="${HAIR}"/>
+   <circle cx="${cx-r*.55}" cy="${cy+r*.28}" r="${r*.13}" fill="#e88a7a" opacity=".55"/><circle cx="${cx+r*.55}" cy="${cy+r*.28}" r="${r*.13}" fill="#e88a7a" opacity=".55"/>`;
+  const m = mood==="laugh" ? `<path d="M${cx-r*.32} ${cy+r*.28} Q${cx} ${cy+r*.85} ${cx+r*.32} ${cy+r*.28} Z" fill="#7a2e22"/>`
+          : mood==="o" ? `<ellipse cx="${cx}" cy="${cy+r*.42}" rx="${r*.12}" ry="${r*.16}" fill="#7a2e22"/>`
+          : `<path d="M${cx-r*.28} ${cy+r*.33} Q${cx} ${cy+r*.62} ${cx+r*.28} ${cy+r*.33}" stroke="#7a2e22" stroke-width="${r*.09}" fill="none" stroke-linecap="round"/>`;
+  return eyes+m;
+}
+function arm(x,y,len,ang,color,hand=true){
+  const a=ang*Math.PI/180, x2=x+Math.cos(a)*len, y2=y+Math.sin(a)*len;
+  return `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="13" stroke-linecap="round"/>`+(hand?`<circle cx="${x2}" cy="${y2}" r="7.5" fill="${SKIN}"/>`:"");
+}
+/* Anaya: braids with orange ribbons, yellow flowered kurta, teal leggings */
+function anaya(x,y,s=1,o={}){
+  const L=o.l??60, R=o.r??120, mood=o.mood||"smile";
+  return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#wc)">
+   <rect x="-17" y="-70" width="13" height="70" rx="6" fill="#2a8c8c"/><rect x="4" y="-70" width="13" height="70" rx="6" fill="#2a8c8c"/>
+   <ellipse cx="-11" cy="-1" rx="11" ry="5" fill="${SKIN_D}"/><ellipse cx="11" cy="-1" rx="11" ry="5" fill="${SKIN_D}"/>
+   ${arm(-24,-140,46,180-L+180,SKIN)}${arm(24,-140,46,R-180+0,SKIN)}
+   <path d="M-27 -150 Q0 -160 27 -150 L36 -62 Q0 -54 -36 -62 Z" fill="url(#kurta)"/>
+   <path d="M-27 -150 Q0 -160 27 -150 L29 -138 Q0 -146 -29 -138Z" fill="#d79e1c"/>
+   <rect x="-7" y="-168" width="14" height="14" fill="${SKIN}"/>
+   <path d="M-30 -196 q-6 30 -8 60" stroke="${HAIR}" stroke-width="11" fill="none" stroke-linecap="round"/>
+   <path d="M30 -196 q6 30 8 60" stroke="${HAIR}" stroke-width="11" fill="none" stroke-linecap="round"/>
+   <circle cx="-38" cy="-134" r="7" fill="#ff7a1a"/><circle cx="38" cy="-134" r="7" fill="#ff7a1a"/>
+   <circle cx="0" cy="-196" r="32" fill="${SKIN}"/>
+   <path d="M-33 -200 Q-30 -236 0 -232 Q30 -236 33 -200 Q20 -218 0 -214 Q-20 -218 -33 -200Z" fill="${HAIR}"/>
+   ${face(0,-192,30,mood)}
+  </g>`;
+}
+/* Kabir: curly hair, red round glasses, blue rocket tee, brown shorts */
+function kabir(x,y,s=1,o={}){
+  const L=o.l??60, R=o.r??120, mood=o.mood||"smile";
+  let curls=""; for(let i=-4;i<=4;i++) curls+=`<circle cx="${i*7.5}" cy="${-226+Math.abs(i)*2.2}" r="9" fill="${HAIR}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#wc)">
+   <rect x="-16" y="-62" width="12" height="62" rx="6" fill="${SKIN}"/><rect x="4" y="-62" width="12" height="62" rx="6" fill="${SKIN}"/>
+   <ellipse cx="-11" cy="-1" rx="11" ry="5" fill="#3b3b3b"/><ellipse cx="11" cy="-1" rx="11" ry="5" fill="#3b3b3b"/>
+   <path d="M-26 -92 H26 L28 -56 H3 L0 -66 L-3 -56 H-28Z" fill="#8a5a33"/>
+   ${arm(-25,-142,44,180-L+180,"#59b4e8")}${arm(25,-142,44,R-180,"#59b4e8")}
+   <path d="M-27 -150 Q0 -158 27 -150 L27 -90 H-27Z" fill="#59b4e8"/>
+   <path d="M-4 -128 l6 -12 l6 12 v10 h-12z" fill="#ff8a2a"/><path d="M-4 -118 l-4 6 h6zM8 -118 l4 6 h-6z" fill="#e2572b"/>
+   <rect x="-7" y="-166" width="14" height="14" fill="${SKIN}"/>
+   <circle cx="0" cy="-196" r="32" fill="${SKIN}"/>${curls}
+   ${face(0,-192,30,mood)}
+   <circle cx="-11" cy="-195" r="9" fill="none" stroke="#d6312b" stroke-width="3.2"/><circle cx="11" cy="-195" r="9" fill="none" stroke="#d6312b" stroke-width="3.2"/>
+   <path d="M-2 -195h4" stroke="#d6312b" stroke-width="3"/>
+  </g>`;
+}
+/* Robo Raju: silver shoebox head, green cap eyes, straw antenna + red pom-pom, carton body, cup limbs */
+function robo(x,y,s=1,o={}){
+  const L=o.l??100, R=o.r??80, mood=o.mood||"smile";
+  const cup=(cx,cy,ang)=>`<g transform="translate(${cx} ${cy}) rotate(${ang})"><path d="M-9 0 H9 L12 48 H-12Z" fill="#fbfbf6" stroke="#cfcac0" stroke-width="2"/><ellipse cx="0" cy="48" rx="12" ry="4" fill="#e4dfd4"/></g>`;
+  const mouth= mood==="o"?`<circle cx="0" cy="-178" r="6" fill="#3a3a3a"/>`:`<path d="M-16 -182 Q0 -168 16 -182" stroke="#3a3a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#wc)">
+   ${cup(-16,-58,0)}${cup(16,-58,0)}
+   ${cup(-44,-140,L)}${cup(44,-140,-R)}
+   <rect x="-44" y="-150" width="88" height="96" rx="6" fill="#c98f55"/><path d="M-44 -150 h88 v10 h-88z" fill="#b57b45"/>
+   <path d="M-30 -120 h40" stroke="#8a5a33" stroke-width="2" stroke-dasharray="5 4"/>
+   <circle cx="-20" cy="-98" r="8" fill="#e2453a"/><circle cx="2" cy="-98" r="8" fill="#f2c230"/><circle cx="24" cy="-98" r="8" fill="#3b7fd6"/>
+   <rect x="-40" y="-212" width="80" height="58" rx="8" fill="#c9d0d6" stroke="#9aa5ad" stroke-width="2"/>
+   <path d="M0 -212 q-4 -18 8 -30 q8 -8 4 -16" stroke="#ff8fb0" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="12" cy="-260" r="9" fill="#e2453a"/>
+   <circle cx="-17" cy="-190" r="10" fill="#3fae5a" stroke="#2d7d40" stroke-width="2.5"/><circle cx="17" cy="-190" r="10" fill="#3fae5a" stroke="#2d7d40" stroke-width="2.5"/>
+   <circle cx="-14" cy="-193" r="3" fill="#fff"/><circle cx="20" cy="-193" r="3" fill="#fff"/>
+   ${mouth}
+  </g>`;
+}
+function dadi(x,y,s=1){
+  return `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#wc)">
+   <rect x="-40" y="-80" width="80" height="12" rx="4" fill="#8a5a33"/><rect x="-36" y="-70" width="8" height="70" fill="#8a5a33"/><rect x="28" y="-70" width="8" height="70" fill="#8a5a33"/>
+   <rect x="-40" y="-170" width="10" height="100" fill="#8a5a33"/>
+   <path d="M-30 -160 Q0 -170 30 -160 L42 -76 Q10 -66 -34 -76Z" fill="#8e2236"/>
+   <path d="M30 -160 L42 -76" stroke="#e5b649" stroke-width="5"/><path d="M-34 -78 Q4 -68 42 -78" stroke="#e5b649" stroke-width="5" fill="none"/>
+   <path d="M-30 -160 Q-10 -140 26 -100" stroke="#e5b649" stroke-width="4" fill="none"/>
+   <rect x="-7" y="-176" width="14" height="14" fill="${SKIN}"/>
+   <circle cx="0" cy="-204" r="30" fill="${SKIN}"/>
+   <path d="M-31 -206 Q-28 -240 0 -238 Q28 -240 31 -206 Q16 -224 0 -222 Q-16 -224 -31 -206Z" fill="#cfcfcf"/><circle cx="0" cy="-238" r="12" fill="#bdbdbd"/>
+   ${face(0,-200,28,"smile")}
+   <circle cx="-10" cy="-202" r="8" fill="none" stroke="#6b5a3a" stroke-width="2"/><circle cx="10" cy="-202" r="8" fill="none" stroke="#6b5a3a" stroke-width="2"/>
+  </g>`;
+}
+const mango=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="16" ry="12" fill="#f7a823" transform="rotate(-20)"/><ellipse cx="-5" cy="-3" rx="6" ry="4" fill="#ffd36b" opacity=".7"/><path d="M8 -10 q6 -8 14 -6" stroke="#4d8a3a" stroke-width="3" fill="none"/><ellipse cx="18" cy="-12" rx="7" ry="3.5" fill="#5a9e5a" transform="rotate(-20 18 -12)"/></g>`;
+const glass=(x,y,fill="")=>`<g transform="translate(${x} ${y})"><path d="M-15 -44 H15 L12 0 H-12Z" fill="#dfe6ea" stroke="#9aa5ad" stroke-width="2"/>${fill?`<path d="M-13.5 -26 H13.5 L12 0 H-12Z" fill="${fill}"/>`:""}<path d="M-9 -38 v30" stroke="#fff" stroke-width="3" opacity=".7"/></g>`;
+const bowl=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-26 -18 H26 Q24 6 0 6 Q-24 6 -26 -18Z" fill="#c6ced3"/><ellipse cx="0" cy="-18" rx="26" ry="6" fill="#fbf9f2"/></g>`;
+function kitchen(){ return `
+  <rect width="1000" height="560" fill="#fbe9cf"/>
+  <ellipse cx="500" cy="200" rx="520" ry="260" fill="#ffe2b0" filter="url(#wash)" opacity=".8"/>
+  <g transform="translate(640 60)"><rect width="220" height="170" rx="10" fill="#cfe9f7" stroke="#b07a4a" stroke-width="10"/>
+   <circle cx="150" cy="120" r="70" fill="#7fbf6a" filter="url(#wash)"/><rect x="142" y="120" width="14" height="60" fill="#7a5233"/>
+   <path d="M110 0v170M0 85h220" stroke="#b07a4a" stroke-width="6"/></g>
+  <rect y="420" width="1000" height="140" fill="#c98f55"/><rect y="408" width="1000" height="18" fill="#e6c79d"/>
+  <g opacity=".9">${[0,1,2,3,4].map(i=>`<rect x="${40+i*190}" y="440" width="160" height="100" rx="8" fill="#b97f48"/><circle cx="${120+i*190}" cy="456" r="5" fill="#7a5233"/>`).join("")}</g>
+  <g transform="translate(80 120)"><rect width="200" height="12" fill="#b07a4a"/>${[0,1,2,3].map(i=>`<rect x="${10+i*48}" y="-40" width="32" height="40" rx="6" fill="${["#e2572b","#f2c230","#5a9e5a","#3b7fd6"][i]}" opacity=".85"/>`).join("")}</g>`; }
+function floorRoom(){ return `
+  <rect width="1000" height="560" fill="#fdf0d8"/><ellipse cx="300" cy="180" rx="480" ry="240" fill="#ffe0b8" filter="url(#wash)"/>
+  <rect y="380" width="1000" height="180" fill="#e7cfa6"/>
+  <ellipse cx="500" cy="470" rx="390" ry="70" fill="url(#durrie)" filter="url(#wc)"/>
+  <g transform="translate(760 70)"><rect width="170" height="150" rx="8" fill="#cfe9f7" stroke="#b07a4a" stroke-width="8"/><circle cx="60" cy="80" r="26" fill="#ffd36b"/></g>`; }
+/* Each page gets its own copy of the patterns and filters (ids made unique), so hidden pages never break visible ones. */
+let svgN=0;
+function svg(inner){
+  const n=++svgN, uniq=s=>s.replace(/id="(\w+)"/g,`id="$1-${n}"`).replace(/url\(#(\w+)\)/g,`url(#$1-${n})`);
+  return `<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">${uniq(defs+inner)}</svg>`;
+}
+
+/* ---------- pages ---------- */
+const pages=[
+ {cover:true, art: svg(kitchen()+`<rect x="560" y="330" width="140" height="80" rx="10" fill="#8a5a33" opacity=".25"/>${mango(600,398,1.2)}${mango(640,394,1.1)}${mango(620,382,1.15)}
+   ${anaya(330,520,1.15,{l:40,r:150,mood:"smile"})}${robo(500,520,1.12,{l:130,r:130})}${kabir(670,520,1.15,{l:60,r:200,mood:"laugh"})}`)},
+ {t:"We built a robot!", story:`Anaya and Kabir made a robot from boxes and cups. They named him <b>Robo Raju</b>.<br>“Robo Raju can only do what we tell him,” said Kabir.`,
+  hi:"रोबो राजू वही करता है जो हम उसे बताते हैं।", learn:["Instruction","A computer or robot follows instructions. It does not think for itself."],
+  art: svg(floorRoom()+`${anaya(250,490,1,{l:20,r:40,mood:"smile"})}
+   <g transform="translate(420 470)" filter="url(#wc)"><rect x="-40" y="-60" width="80" height="58" rx="8" fill="#c9d0d6" stroke="#9aa5ad" stroke-width="2"/><circle cx="-17" cy="-36" r="10" fill="#3fae5a"/><circle cx="17" cy="-36" r="10" fill="#3fae5a"/><path d="M0 -60 q-4 -18 8 -30" stroke="#ff8fb0" stroke-width="5" fill="none"/><circle cx="8" cy="-92" r="9" fill="#e2453a"/></g>
+   <g transform="translate(600 470)" filter="url(#wc)"><rect x="-50" y="-100" width="100" height="100" rx="6" fill="#c98f55"/><path d="M-50 -60 l-30 30" stroke="#fbfbf6" stroke-width="16" stroke-linecap="round"/></g>
+   ${kabir(740,490,1,{l:150,r:200,mood:"smile"})}
+   <g transform="translate(340 500)"><rect x="-6" y="-28" width="12" height="28" fill="#e2572b"/><rect x="10" y="-22" width="10" height="22" fill="#3b7fd6"/><rect x="26" y="-30" width="10" height="30" fill="#5a9e5a"/></g>`)},
+ {t:"“Make a lassi!”", story:`“Robo Raju, make a mango lassi!” said Anaya.<br>Robo Raju just stood there. <i>Beep?</i> He did not know what to do.`,
+  hi:"रोबो राजू को समझ नहीं आया कि क्या करना है।", learn:["Small, clear steps","A big job is too much for a computer. It needs small, clear steps."],
+  art: svg(kitchen()+`${bowl(560,408)}${glass(620,408)}${mango(680,398,1.2)}${mango(720,400,1.1)}
+   ${anaya(260,520,1.1,{l:70,r:-20,mood:"o"})}${robo(470,520,1.1,{l:100,r:100,mood:"o"})}
+   <text x="490" y="190" font-family="Baloo 2" font-size="70" font-weight="800" fill="#e2572b">?</text>
+   ${kabir(800,520,1.05,{l:60,r:230,mood:"laugh"})}`)},
+ {t:"Steps, one by one", story:`Kabir wrote the steps on a card: <b>1.</b> Take a glass. <b>2.</b> Pour the curd. <b>3.</b> Add the mango. <b>4.</b> Stir.<br>Robo Raju did each step, one by one. <i>Beep, beep, beep, beep!</i>`,
+  hi:"एक-एक करके कदम = एल्गोरिदम।", learn:["Algorithm","A list of steps in order is an algorithm. Recipes are algorithms too!"],
+  art: svg(kitchen()+`<g transform="translate(330 40) rotate(-4)" filter="url(#wc)"><rect width="230" height="190" rx="14" fill="#fff" stroke="#f3d7a8" stroke-width="5"/>
+     ${["Take a glass","Pour the curd","Add the mango","Stir"].map((s,i)=>`<circle cx="30" cy="${38+i*40}" r="14" fill="${["#e2572b","#f2c230","#5a9e5a","#3b7fd6"][i]}"/><text x="30" y="${44+i*40}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#fff">${i+1}</text><text x="54" y="${44+i*40}" font-family="Baloo 2" font-weight="700" font-size="20" fill="#3a2a1e">${s}</text>`).join("")}</g>
+   ${kabir(300,520,1.05,{l:-10,r:80,mood:"smile"})}${anaya(430,520,1.05,{l:50,r:120,mood:"smile"})}
+   ${robo(640,520,1.1,{l:100,r:40})}${glass(735,408,"#fbf9f2")}${bowl(800,408)}${mango(870,400,1.1)}`)},
+ {t:"Oops! Wrong order", story:`Next day, Kabir mixed up the card. “Stir” came first!<br>Robo Raju stirred and stirred an empty glass. <i>Clink, clink, clink!</i><br>Everyone laughed. “The order matters!” said Anaya.`,
+  hi:"कदमों का क्रम ज़रूरी है!", learn:["Sequence","The order of steps is a sequence. Change the order, and you change what happens."],
+  art: svg(kitchen()+`${anaya(230,520,1.1,{l:110,r:70,mood:"laugh"})}${robo(500,520,1.12,{l:100,r:20})}
+   ${glass(600,408)}<path d="M600 350 l20 -60" stroke="#9aa5ad" stroke-width="6" stroke-linecap="round"/>
+   <g stroke="#e2572b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M560 320 q-20 10 -10 30"/><path d="M645 320 q20 10 10 30"/><path d="M575 290 q-14 -10 -4 -24"/></g>
+   <text x="650" y="300" font-family="Baloo 2" font-size="34" font-weight="800" fill="#3b7fd6" transform="rotate(10 650 300)">clink!</text>
+   ${bowl(700,408)}${mango(760,400,1.1)}${kabir(860,520,1.05,{l:110,r:70,mood:"laugh"})}`)},
+ {t:"Bug hunt!", story:`“There’s a bug in our steps,” said Kabir. “Not an insect, a mistake!”<br>They found it, moved “Stir” to the end, and tried again. This time the lassi was perfect.`,
+  hi:"गलती ढूँढो और ठीक करो = डीबगिंग।", learn:["Debugging","Finding and fixing a mistake in the steps is called debugging."],
+  art: svg(floorRoom()+`<g transform="translate(400 150) rotate(3)" filter="url(#wc)"><rect width="250" height="200" rx="14" fill="#fff" stroke="#f3d7a8" stroke-width="5"/>
+     ${["Stir","Take a glass","Pour the curd","Add the mango"].map((s,i)=>`<text x="26" y="${46+i*42}" font-family="Baloo 2" font-weight="700" font-size="22" fill="${i===0?"#e2572b":"#3a2a1e"}">${i+1}. ${s}</text>`).join("")}
+     <path d="M200 40 C 260 60, 260 160, 210 172" stroke="#3b7fd6" stroke-width="5" fill="none" stroke-dasharray="8 6"/><path d="M210 172 l14 -4 l-8 -12" fill="#3b7fd6"/>
+     <g transform="translate(222 188)"><ellipse rx="13" ry="10" fill="#e2453a"/><path d="M0 -10v20" stroke="#222" stroke-width="2"/><circle cx="-5" cy="-3" r="2.5" fill="#222"/><circle cx="5" cy="3" r="2.5" fill="#222"/><circle cx="0" cy="-12" r="5" fill="#222"/></g></g>
+   ${anaya(290,500,1.05,{l:60,r:-40,mood:"o"})}
+   <g transform="translate(395 250)"><circle r="34" fill="#cfe9f7" opacity=".6" stroke="#8a5a33" stroke-width="7"/><path d="M-24 24 l-30 30" stroke="#8a5a33" stroke-width="10" stroke-linecap="round"/></g>
+   ${kabir(760,500,1.05,{l:200,r:110,mood:"smile"})}${robo(900,500,.95,{l:100,r:100})}`)},
+ {t:"Now let’s tell a computer!", story:`Robo Raju served the lassi to Dadi. “Shabash, Robo!” she smiled.<br>Then Anaya opened Scratch on the laptop. “Computers follow steps too. Let’s tell the cat what to do!”`,
+  hi:"कंप्यूटर भी कदम-कदम चलता है।", learn:["Scratch","In Scratch we snap blocks together in order. Each block is one step."],
+  art: svg(floorRoom()+`${dadi(170,500,1.05)}<g transform="translate(225 345)">${glass(0,0,"#f7c24a")}</g>${robo(330,500,1,{l:60,r:150})}
+   <rect x="520" y="370" width="360" height="16" rx="6" fill="#8a5a33"/><rect x="540" y="386" width="12" height="110" fill="#8a5a33"/><rect x="850" y="386" width="12" height="110" fill="#8a5a33"/>
+   <g transform="translate(640 250)"><rect width="190" height="120" rx="10" fill="#2f3542"/><rect x="10" y="10" width="170" height="100" rx="4" fill="#fff"/>
+     <rect x="20" y="22" width="70" height="16" rx="5" fill="#f2c230"/><rect x="20" y="42" width="70" height="16" rx="5" fill="#4c97ff"/><rect x="20" y="62" width="70" height="16" rx="5" fill="#9966ff"/><rect x="20" y="82" width="70" height="16" rx="5" fill="#ffab19"/>
+     <g transform="translate(140 66)"><circle r="20" fill="#ffab19"/><path d="M-16 -12 l4 -18 l10 12zM16 -12 l-4 -18 l-10 12z" fill="#ffab19"/><circle cx="-7" cy="-4" r="3" fill="#222"/><circle cx="7" cy="-4" r="3" fill="#222"/><path d="M-5 6 q5 5 10 0" stroke="#222" stroke-width="2" fill="none"/></g>
+     <path d="M-10 120 h210 l-14 14 h-182z" fill="#596275"/></g>
+   ${anaya(580,500,1,{l:30,r:-30,mood:"smile"})}${kabir(910,500,1,{l:190,r:80,mood:"laugh"})}`)},
+];
+
+const total=pages.length+1;
+let html="";
+pages.forEach((p,i)=>{
+  if(p.cover){
+    html+=`<section class="page cover"><div class="art">${p.art}</div>
+      <div class="title"><h1>Robo Raju <span>Follows the Steps</span></h1><div class="sub">रोबो राजू कदम-कदम चलता है</div></div>
+      <div class="badge">Revonix Labs · Class 3 Story Explorers · Month 1: Hello, Computer!</div></section>`;
+    return;
+  }
+  html+=`<section class="page"><div class="art">${p.art}</div>
+    <div class="band"><div><p class="story">${p.story}</p><p class="hindi">${p.hi}</p></div>
+    <div class="learn"><b>NEW WORD: ${p.learn[0].toUpperCase()}</b>${p.learn[1]}</div></div>
+    <span class="foot">Robo Raju Follows the Steps</span><span class="pno">${i} / ${total-1}</span></section>`;
+});
+html+=`<section class="page"><div class="act">
+  <h2>Your turn, Story Explorer!</h2>
+  <div class="card"><h3>1. Put the steps in order</h3><p style="margin:0 0 2mm;color:#7a6656">Brushing your teeth. Write 1, 2, 3, 4 in the boxes.</p>
+    ${["Rinse your mouth","Put paste on the brush","Brush your teeth","Take your brush"].map(s=>`<div class="row"><span class="box"></span>${s}</div>`).join("")}
+    <h3 style="margin-top:5mm">3. Spot the bug</h3><div class="row">Wear shoes → Wear socks → Tie laces</div><div class="row" style="color:#7a6656">What is wrong? __________________________</div></div>
+  <div class="card"><h3>2. Help Robo Raju reach the mango</h3><p style="margin:0 0 2mm;color:#7a6656">Draw arrows ↑ ↓ ← → in the boxes below.</p>
+    <div class="grid">${Array.from({length:16},(_,k)=>`<div>${k===12?"🤖":k===3?"🥭":k===6||k===9?"<span class=stone></span>":""}</div>`).join("")}</div>
+    <div class="arrows">${Array.from({length:7},()=>"<span></span>").join("")}</div>
+    <p style="margin:4mm 0 0;font-family:var(--display);color:#5a9e5a;font-weight:700">Words I learned: instruction · algorithm · sequence · bug · debugging · Scratch</p></div>
+  </div><span class="pno">${total-1} / ${total-1}</span></section>`;
+document.write(html);
+/* #p3 shows only page 3 (used for previews) */
+const m=(location.hash+location.search).match(/p=?(\d+)/);
+if(m){document.querySelectorAll(".page").forEach((el,k)=>{el.style.display=k===+m[1]?"":"none";el.style.margin="0"});}
+</script>
+</body>
+</html>

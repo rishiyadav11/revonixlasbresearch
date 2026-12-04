@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "curriculum-explorer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "curriculum-explorer", "run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "book-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "book"],
+      "port": 8765
+    }
+  ]
+}

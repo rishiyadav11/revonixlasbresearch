@@ -1,0 +1,42 @@
+# May Module — Git & Design Basics: README and Wireframe Camp
+
+Placement: between Month 1 (April, Hello Internet, First Live Page) and Month 2 (July, Portfolio Site v1) · 8 sessions × 70 min · Driving question: *"If a stranger lands on my repo or my portfolio in the summer holidays, can they understand it in 30 seconds?"*
+
+- **Outcomes.** Students will be able to: (1) write clear Markdown (headings, lists, links, code blocks, images with alt text); (2) write a README with purpose, how to view, tech and credits; (3) create a branch, commit, open a pull request and merge it, and resolve one simple conflict; (4) draw a low-fidelity then a Figma wireframe of a portfolio with a short design rationale, logging AI use.
+- **Standards.** CBSE CT&AI Grade 8: collaborative development, version control, design thinking, responsible AI. CSTA 2-AP-18 (security/privacy of code), 2-AP-19 (documentation), 2-CS-03 (system problems), 2-IC-22 (collaboration), 2-IC-23 (ethics).
+- **Materials.** Class 8 GitHub accounts or Revonix organisation repo folders (under-13: Class 7 mode), Chrome, VS Code or github.dev, Figma under a school/Education setup or Penpot, A3 sheets, sticky notes. Free tools only; no purchases. Offline fallback: printed Markdown on paper with highlighters, "branch" as coloured paper copies, wireframe on paper with sticky-note components. No electronics this module.
+- **Vocabulary.** Markdown, README, branch, merge, pull request, conflict, wireframe, layout, hierarchy, annotation, fidelity.
+- **AI rule (supervised direct use).** Write first, then prompt the approved tool with facilitator visibility; log date, tool, exact prompt, what came back, what you kept, what you changed, how you verified it; tag AI-assisted lines (e.g. `<!-- AI#2: README structure idea; I rewrote the wording -->`). No personal data in prompts.
+- **Digital-citizenship micro-lesson (S4, 15 min): "Credit and licences".** Why a README needs credits and a licence line; spot unlicensed images in sample repos; write a correct credit line for a font and an icon. Link to April's "Git never forgets": do not commit secrets or faces.
+- **Skill Badge: Branch Boss.** Criteria: (a) a README with all four sections plus 3 screenshots with alt text; (b) at least 2 branches merged through pull requests with meaningful commit messages and one resolved conflict; (c) a Figma or paper wireframe for 3 portfolio pages (Home, Projects, About) with annotations; (d) an AI log with at least 2 entries and annotated lines.
+- **Parent update (2–3 lines).** "This month your child learned to document code with a README, work safely on Git branches and design a portfolio wireframe. Nothing personal is published; their pseudonym is used. Ask them to show you the pull request they merged."
+- **Troubleshooting.** (1) Merge conflict markers confuse students: print a one-page "what `<<<<<<<` means" card and fix a conflict together on the projector first. (2) Figma/free tool is blocked or slow: switch to Penpot in the browser or the paper wireframe track, same criteria. (3) Student commits to `main` by accident: demonstrate undo by reverting the commit through the web UI, then reinforce branch protection.
+
+## Sessions
+
+| Lesson ID | Objective | Flow (70 min) | Support / Stretch | Exit ticket |
+|---|---|---|---|---|
+| LB-C8-MAY-S1 | Write clean Markdown. | 8 Hook: a messy repo vs a clear one. 17 Syntax tour with a cheat card. 25 Rewrite a mango-sale notice in Markdown: headings, list, link, code block. 12 Preview and peer check. 8 Exit. Code idea: `## Summer Mango Tracker`, `- [x] landing page`, fenced block of 3 backticks. | Support: fill-in template. Stretch: add a table. | Write the Markdown for a link and an image with alt text. |
+| LB-C8-MAY-S2 | Write a README that serves a stranger. | 8 Read two READMEs and score them. 17 Anatomy: purpose, view/run, tech, credits. 25 Draft Attempt 1 README for April's live page, then ask the approved AI for a structure critique only. 12 Log row and AI-tag annotation. 8 Exit. Code idea: `<!-- AI#1: heading order idea; I wrote the text -->`. | Support: sentence starters. Stretch: add badges and a "what I would improve" list. | Which README section is missing from your draft? |
+| LB-C8-MAY-S3 | Understand branches unplugged. | 8 Recap commits as photos. 20 Paper timeline: `main` plus coloured sticky-note branches, merge by taping. 17 Predict what happens when two people edit the same line. 15 Name branches (`feature/readme`, `fix/typo`). 10 Exit. Code idea: command words only: `git switch -c feature/readme`. | Support: pre-cut branch cards. Stretch: draw a three-branch history. | Draw a branch that starts at your third commit. |
+| LB-C8-MAY-S4 | Branch, commit and merge on GitHub. | 8 Digital-citizenship micro-lesson start. 7 Credit lines. 20 Create `feature/readme` on web UI, edit, commit with a clear message. 20 Open a pull request, self-review, merge. 10 Read history graph. 5 Exit. Code idea: commit message `docs: add README purpose and credits`. | Support: step card. Stretch: write a PR description with a checklist. | Why not edit `main` directly? |
+| LB-C8-MAY-S5 | Resolve a merge conflict. | 8 Plan the planted conflict. 20 Pairs edit the same README line on two branches. 20 Merge, meet markers, fix by hand and explain. 14 Ask the approved AI to explain markers (Attempt 1 first), verify by re-reading. 8 Log and exit. Code idea: `<<<<<<<` / `=======` / `>>>>>>>` read aloud. | Support: guided video-free card. Stretch: resolve a conflict with three choices. | What do the three marker lines mean? |
+| LB-C8-MAY-S6 | Sketch portfolio structure. | 8 Gallery of good portfolios (offline screenshots). 15 Hierarchy and layout basics. 25 Paper wireframe for Home, Projects, About. 12 Peer walk-through with sticky-note feedback. 10 Exit. Code idea: none; plan the semantic skeleton (`header`, `main`, `footer`) beside each page. | Support: component stickers. Stretch: add a mobile frame beside each page. | Where does the eye go first on your Home page? |
+| LB-C8-MAY-S7 | Build a wireframe in Figma (or Penpot). | 5 Tool tour. 35 Build 3 frames with rectangles, text, grid and components. 15 Annotate each frame (purpose, link target, accessibility note). 10 Ask the approved AI for 2 layout critique points; log what you kept. 5 Export and link in README. Code idea: none; annotate with `<nav>` etc. | Support: template frame. Stretch: reusable header component. | Name one annotation that will guide your July build. |
+| LB-C8-MAY-S8 | Present and reflect. | 10 Setup. 25 Gallery: README plus PR plus wireframe to two reviewers (3 stars, 1 wish). 15 Class AI-log review and verification discussion. 10 Rubric self-assessment. 10 Badge decision. Code idea: none new. | Support: review frame. Stretch: reviewer opens an Issue with one suggestion. | What changed in your README or wireframe after feedback? |
+
+## Project brief and rubric
+
+Produce a **Project README page** and a **portfolio wireframe**. The README (Markdown, public repo or Revonix folder) covers purpose, how to view, tech, credits and 3 screenshots with alt text. Show 2 merged pull requests. The wireframe has 3 annotated pages. Use only your pseudonym and keep PII, secrets and faces out.
+
+| Criterion | 1 Beginning | 2 Developing | 3 Proficient | 4 Advanced |
+|---|---|---|---|---|
+| Function | README missing or hard to follow | README present, branch work partial | README complete, 2 PRs merged, conflict resolved | Adds contribution notes or clean history |
+| Concept use | Misuses Markdown | Uses Markdown correctly, branches unclear | Explains branch, merge, conflict accurately | Plans branching for July site |
+| Design | Cluttered wireframe | Layout present, no hierarchy | Clear hierarchy, consistent frames, annotated | Mobile frames and component reuse |
+| Process | No commit story | Few messages, no log | Meaningful commits, wireframe iterated once | Iterated from peer feedback with evidence |
+| Responsible AI use | No log | Log without verification | Complete log, AI lines annotated, can explain each | Verified or overrode AI with an independent check |
+
+## Hand-off to Month 2
+
+In July students build Portfolio Site v1: the wireframe becomes the semantic HTML skeleton and flexbox/grid layout, the README is updated in the same repo, and branches/PRs become the default way to add each new page. The AI log and line annotations carry over unchanged.
