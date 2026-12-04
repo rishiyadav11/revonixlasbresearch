@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revonix Strategy Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a founder's planning board, plain and exact, with the brand's warmth
+   IDEA a school timetable chart crossed with a production line: courses as a class ladder, videos as stations
+   PICTURE the production line drawn large: 11 stations from syllabus to school, human checkpoints marked
+   COLOUR Revonix lime #8BEA13 fields, ink #111, deep leaf #3F7A00 for text accents, Robo Raju orange #E2572B for human checkpoints
+   TYPE Baloo 2 (brand display) + Nunito (brand text)
+   LAYOUT title and key figures across the top, the line full width beneath; sections stacked as bands; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1210);--ink:light-dark(#111111,#eef3ea);--soft:light-dark(#5b6357,#a8b2a3);--line:light-dark(#e3e8df,#2a312a);--lime:#8BEA13;--leaf:light-dark(#3F7A00,#9fe84a);--panel:light-dark(#f4f9ec,#171c16);--hum:#E2572B;--humbg:light-dark(#fdeee8,#2c1812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:8px}
+h3{font-size:21px;margin-bottom:4px}
+p{margin:.4em 0 .8em;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--lime);color:#111}
+.top .lede{font-size:18px;max-width:62ch}
+.draft{display:inline-block;background:#111;color:var(--lime);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:22px}
+.kpi{background:#fff;color:#111;border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1.05 "Baloo 2",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:2px solid var(--leaf)}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Nunito,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin-top:6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.alt{background:var(--panel)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.tag.core{background:var(--lime);color:#111;border-color:var(--lime)}
+.tag.kit{background:var(--humbg);border-color:var(--hum)}
+.tag.hum{background:var(--hum);color:#fff;border-color:var(--hum)}
+.note{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:800}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:start;border-top:3px solid var(--lime);padding-top:12px}
+.rung .cls{font:800 30px/1 "Baloo 2",sans-serif}
+.rung .stage{font-size:13px;color:var(--soft);font-weight:800}
+.course{display:inline-flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 8px 8px 0;background:var(--bg);max-width:100%}
+.course b{font-size:15px}
+.course small{color:var(--soft);font-size:13px}
+.course.core{border:2px solid var(--leaf)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+button,select,input{font:inherit;font-size:16px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer}
+.chip[aria-pressed=true]{background:#111;color:var(--lime);border-color:#111}
+.chip:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.ctrl{display:grid;gap:14px}
+.ctrl label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.ctrl label span.v{font-weight:600;color:var(--soft)}
+input[type=range]{width:100%;accent-color:#3F7A00;height:32px}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.result{background:#111;color:#eef3ea;border-radius:16px;padding:20px 22px;position:sticky;top:70px}
+.result .big{font:800 clamp(40px,6vw,64px)/1 "Baloo 2",sans-serif;color:var(--lime);white-space:nowrap}
+.result .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #2c332b;padding:8px 0;font-size:15px}
+.result .row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px;margin:12px 0}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--lime)}
+.bar i.h{background:var(--hum)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.step .when{font:800 18px/1.2 "Baloo 2",sans-serif;color:var(--leaf)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--lime);background:var(--panel);border-radius:0 10px 10px 0}
+footer{background:#111;color:#cfd8ca;font-size:14px}
+footer a{color:var(--lime)}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr);gap:4px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:800;color:var(--soft);text-align:left}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<span class="draft">Draft v0.1 · 4 Dec 2026 · early estimates, not final strategy</span>
+<h1>Revonix Labs: animated STEM courses for schools, made with AI and checked by humans</h1>
+<p class="lede">Start with one course: <b>AI &amp; Computational Thinking for Classes 6–8</b>. It matches CBSE's new CT&amp;AI hours. Make 8 lessons in about a month, run paid pilots in 3–5 schools in Jan–Feb, and sign annual licences for the April 2027 session.</p>
+<div class="kpis">
+<div class="kpi"><b>8 lessons</b><span>pilot course · one 40-min period each</span></div>
+<div class="kpi"><b>≈ 5 weeks</b><span>to build it · founder alone, 25 h/week</span></div>
+<div class="kpi"><b>≈ ₹3,500</b><span>AI generation cost per 5-min video (balanced)</span></div>
+<div class="kpi"><b>₹400–1,500</b><span>per student per year · proposed packages</span></div>
+<div class="kpi"><b>10–12 weeks</b><span>left in this season's school buying window</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#line">Production line</a><a href="#courses">Courses</a><a href="#lesson">One lesson</a><a href="#tools">Antigravity &amp; AI tools</a><a href="#time">Time &amp; cost</a><a href="#sell">How to sell</a><a href="#price">Pricing</a><a href="#plan">Next 180 days</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="line">
+<div class="wrap">
+<h2>How one lesson goes from syllabus to classroom</h2>
+<p>AI agents do the drafting, generating and assembling. People check accuracy at three points, so no AI mistake reaches a student. Antigravity is where we <b>build and run</b> this line. It writes and runs the code; it does not make videos itself.</p>
+<div class="fig" id="lineFig" role="img" aria-label="Production line of 11 stations with three human checkpoints"><svg id="lineSvg"></svg></div>
+<div class="legend"><span><i class="dot" style="background:var(--lime)"></i>AI agent does the work</span><span><i class="dot" style="background:var(--hum)"></i>Human checkpoint (must approve)</span><span><i class="dot" style="background:#111;border:2px solid var(--lime)"></i>Tool or API used</span></div>
+</div>
+</section>
+
+<section class="band alt" id="courses">
+<div class="wrap">
+<h2>What Revonix teaches, class by class</h2>
+<p>Each class gets one <b>core course</b> that schools can timetable, plus <b>electives</b> students can choose. The course changes with age: story cartoons with Robo Raju for Classes 3–5, build-and-explain for 6–8, exam-subject companions for 9–12. Courses marked <span class="tag kit">kit</span> need a physical add-on kit.</p>
+<div class="filters" role="group" aria-label="Filter by stage">
+<button class="chip" data-f="all" aria-pressed="true">All classes</button>
+<button class="chip" data-f="Discover" aria-pressed="false">3–5 Discover</button>
+<button class="chip" data-f="Build" aria-pressed="false">6–8 Build</button>
+<button class="chip" data-f="Apply" aria-pressed="false">9–10 Apply</button>
+<button class="chip" data-f="Advance" aria-pressed="false">11–12 Advance</button>
+</div>
+<div class="ladder" id="ladder"></div>
+<p class="note">Lesson counts are proposals for a full year (one period a week). The complete curriculum, with modules for every course, is Phase 4.</p>
+</div>
+</section>
+
+<section class="band" id="lesson">
+<div class="wrap grid2">
+<div>
+<h2>The first course: "How AI Learns" (Class 6–8 pilot)</h2>
+<p>Eight lessons, one a week. Each reuses material already written in the Revonix curriculum. Robo Raju, now a little older, is the guide in every video.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Wk</th><th>Lesson</th><th>Video shows</th><th>Class activity</th></tr></thead><tbody id="pilotRows"></tbody></table></div>
+</div>
+<div>
+<h2>Inside one 40-minute period</h2>
+<p>The video does not replace the teacher. It explains the hard idea well, and the teacher runs the rest with Revonix's guide.</p>
+<div class="bars" id="periodBars"></div>
+<div class="card">
+<h3>What the school receives per lesson</h3>
+<p>Animated video (Hindi and English) · teacher guide page · worksheet with answer key · hands-on activity (paper-based, kit optional) · 5-question quiz · progress sheet for the principal.</p>
+<p class="note">Worksheets and teacher guides come from the workbook generator already in the repository (<code>book/shared/wb-engine.js</code>, <code>tg-engine.js</code>).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="tools">
+<div class="wrap">
+<h2>What each Google tool does</h2>
+<p>These tools are different products. Gemini writes, Omni and Veo make video clips, Flow is a hands-on studio, and Antigravity is where the automation is coded.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>What it is</th><th>Revonix uses it for</th><th>Cost (checked 4 Dec 2026)</th></tr></thead><tbody id="toolRows"></tbody></table></div>
+<div class="grid2" style="margin-top:22px">
+<div class="card">
+<h3>What Antigravity can automate</h3>
+<p>Antigravity's agents can write and run the scripts that: read a lesson from the curriculum files, call Gemini to draft the script, run a second accuracy-check prompt, write shot prompts, call the Omni video API and Nano Banana for character images, call Gemini TTS for narration, assemble everything with FFmpeg, burn in subtitles and render the worksheet PDF.</p>
+<p><b>Still manual:</b> approving facts, picking the best of several generated clips, final viewing and sign-off. Flow has no official API, so Flow clips are made by hand.</p>
+</div>
+<div class="card">
+<h3>Smallest useful pipeline (build in 2 weeks)</h3>
+<p>No app, no database at first. One Git folder per course with plain JSON or Markdown files, plus Node.js/TypeScript scripts run from Antigravity's terminal. A web dashboard and PostgreSQL come later, only once schools are paying.</p>
+<p class="note">Folder: <code>courses/c7-how-ai-learns/L03/</code> → <code>script.md</code>, <code>shots.json</code>, <code>clips/</code>, <code>voice/</code>, <code>final.mp4</code>, <code>worksheet.pdf</code>, <code>review.json</code></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="time">
+<div class="wrap">
+<h2>How long a complete course takes</h2>
+<p>Move the controls. The estimate includes failed generations, revisions and the worksheet and teacher pages, not just the video.</p>
+<div class="calc">
+<div class="ctrl">
+<label for="lessons">Lessons in the course <span class="v" id="lessonsV"></span><input type="range" id="lessons" min="4" max="40" step="1" value="8"></label>
+<label for="vmin">Video length per lesson <span class="v" id="vminV"></span><input type="range" id="vmin" min="2" max="10" step="1" value="5"></label>
+<label for="hpw">Production hours per person per week <span class="v" id="hpwV"></span><input type="range" id="hpw" min="10" max="45" step="5" value="25"></label>
+<div><b>Team</b><div class="seg" role="group" aria-label="Team size" id="teamSeg"><button class="chip" data-v="1" aria-pressed="true">Founder alone</button><button class="chip" data-v="2" aria-pressed="false">2 people</button><button class="chip" data-v="4" aria-pressed="false">4 people</button></div></div>
+<div><b>Quality level</b><div class="seg" role="group" aria-label="Quality level" id="tierSeg"><button class="chip" data-v="low" aria-pressed="false">Low budget</button><button class="chip" data-v="bal" aria-pressed="true">Balanced</button><button class="chip" data-v="prem" aria-pressed="false">Premium</button></div></div>
+<div><b>Experience</b><div class="seg" role="group" aria-label="Experience" id="expSeg"><button class="chip" data-v="early" aria-pressed="true">First month</button><button class="chip" data-v="steady" aria-pressed="false">After templates</button></div></div>
+<p class="note" id="tierNote"></p>
+</div>
+<div class="result" aria-live="polite">
+<div>This course is ready in about</div>
+<div class="big" id="rWeeks"></div>
+<div class="row"><span>Hours per finished lesson</span><b id="rLesson"></b></div>
+<div class="row"><span>Hours for the whole course</span><b id="rCourse"></b></div>
+<div class="row"><span>AI generation cost per video</span><b id="rCostV"></b></div>
+<div class="row"><span>AI cost for the whole course</span><b id="rCostC"></b></div>
+<div class="row"><span>One full class (core + electives, ≈56 lessons)</span><b id="rGrade"></b></div>
+<div class="row"><span>Full Class 3–12 catalogue (<span id="catN"></span> lessons)</span><b id="rCat"></b></div>
+<div class="bars" id="hourBars"></div>
+</div>
+</div>
+<p class="note">Assumptions (estimates, to be tested on the first 2 real lessons): balanced 5-min video ≈ 20–25 shots, 60% AI-animated and the rest illustrated stills and code-drawn diagrams; 3 tries per usable clip on average (no published success-rate data exists); Omni 1.2 Flash at 720p ≈ ₹6.5/sec. A 2-person team works 1.8× as fast and a 4-person team 3.3×, because reviews and hand-offs take time. Labour cost is not included.</p>
+</div>
+</section>
+
+<section class="band alt" id="sell">
+<div class="wrap">
+<h2>How to sell: from first call to signed school</h2>
+<p>The <b>owner signs</b>, the <b>principal approves</b>, the <b>computer or science teacher uses it</b> and becomes the champion. Sell outcomes the principal can show parents, not "AI cartoons".</p>
+<div class="grid2">
+<div class="steps" id="funnel"></div>
+<div>
+<div class="card">
+<h3>Who to convince, and with what</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Cares about</th><th>Show them</th></tr></thead><tbody id="whoRows"></tbody></table></div>
+</div>
+<h3 style="margin-top:20px">Scripts</h3>
+<details open><summary>WhatsApp introduction</summary><blockquote>Namaste Sir/Ma'am, I'm Rishi from Revonix Labs, Narnaul. CBSE's new Computational Thinking &amp; AI periods for Classes 6–8 need ready lessons. We've made animated lessons in Hindi and English with worksheets and a teacher guide, so your own teacher can run them in a normal period. May I show one lesson to you and your computer teacher this week? It takes 15 minutes.</blockquote></details>
+<details><summary>Cold call to the principal (60 seconds)</summary><blockquote>Good morning Sir/Ma'am. I'm calling from Revonix Labs about the CT&amp;AI periods CBSE started this year. Most schools tell us their teachers don't have ready material. We make short animated lessons with a worksheet and teacher guide for each period. I'd like to run one free demo lesson for a Class 7 section and leave you a sample. Would Tuesday or Thursday suit you?</blockquote></details>
+<details><summary>"We already have a robotics lab."</summary><blockquote>That's great. This doesn't replace it. Our lessons explain the ideas behind what students build, and our activity sheets can use your lab's kits. Many labs are used less because there's no weekly lesson plan, and this gives your teacher one.</blockquote></details>
+<details><summary>"We already teach computer science."</summary><blockquote>Then your teacher is exactly who this helps. CT&amp;AI is about thinking and AI literacy, not typing code. The videos explain the concept in 5 minutes, so your teacher spends the period on the activity instead of preparing slides.</blockquote></details>
+<details><summary>"Our budget is limited."</summary><blockquote>The Starter plan is about ₹400 per student per year, roughly ₹35 a month, with no hardware to buy. Try the 6-week pilot with one section first and decide with results in hand.</blockquote></details>
+<details><summary>"Why Revonix?"</summary><blockquote>We're local and we'll come to your school. Every lesson is in Hindi and English, checked by a teacher before release, and mapped to the CBSE handbook. And you see it working with your own students before you pay for a year.</blockquote></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="price">
+<div class="wrap">
+<h2>Pricing packages and what a school is worth</h2>
+<p>The school pays an annual licence, so parents aren't asked for a new fee. Prices are <b>proposals</b>, to be tested with 5–10 principals before printing.</p>
+<div class="calc">
+<div class="ctrl">
+<label for="stu">Students using it <span class="v" id="stuV"></span><input type="range" id="stu" min="100" max="1000" step="50" value="300"></label>
+<div><b>Package</b><div class="seg" role="group" aria-label="Package" id="pkgSeg"></div></div>
+<div class="card" id="pkgCard"></div>
+<p class="note">Market reference points: LEAD is reported at ₹1,400–2,300 per student per year [unverified, one ex-employee source]. Vendor robotics labs run about ₹5,000–15,000 per student per year with kits. BrainPOP (US) is about $3 per student. Delivery costs are Revonix estimates.</p>
+</div>
+<div class="result" aria-live="polite">
+<div>Annual licence for this school</div>
+<div class="big" id="pRev"></div>
+<div class="row"><span>Per student per year</span><b id="pPer"></b></div>
+<div class="row"><span>Revonix delivery cost</span><b id="pCost"></b></div>
+<div class="row"><span>Gross margin</span><b id="pMar"></b></div>
+<div class="row"><span>Schools needed for ₹25 lakh a year</span><b id="pNeed"></b></div>
+<p class="note" style="color:#a8b2a3">GST at 18% is added on top of these prices. Minimum licence applies for small schools.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="plan">
+<div class="wrap">
+<h2>Next 180 days</h2>
+<div class="steps" id="road"></div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap grid2">
+<div>
+<h2>What is checked and what is not</h2>
+<p><b>Verified from sources (Dec 2026):</b> CBSE CT&amp;AI for Classes 3–8 from 2026-27 (~50 h/yr in 3–5, ~100 h/yr in 6–8; free CBSE handbooks); Veo 3.1 and Omni prices on Google Cloud's pricing page; Cloud TTS prices; Google AI plan prices in India; Antigravity is a coding platform that does not generate video.</p>
+<p><b>Not yet verified:</b> the mandatory-vs-advisory wording of CBSE circulars (official site blocked from this session); competitor school prices; whether Google's API terms allow content for under-18s (likely fine because Revonix delivers video files, not an AI app, but check before launch); Flow model retirements reported for 5 Dec 2026.</p>
+<p><b>Assumptions:</b> production hours, retry rates, package prices, delivery costs, conversion rates.</p>
+</div>
+<div>
+<h2>Research files in the repository</h2>
+<p><code>strategy-2026/01-startup-research-audit.md</code>: Phase 1 audit of your existing work.<br>
+<code>strategy-2026/phase-2-notes/market-pricing-facts.md</code>: CBSE, competitors, prices, with links.<br>
+<code>strategy-2026/phase-5-notes/google-ai-tools-facts.md</code>: Omni, Veo, Flow, Antigravity, TTS, with links.<br>
+<code>strategy-2026/PROGRESS.md</code>: which phases are done.</p>
+<p class="note">Phases 3–8 will turn these early numbers into the full strategy documents.</p>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Revonix Labs · Strategy dashboard draft v0.1 · Prepared 4 December 2026 · Figures marked as estimates are planning assumptions, not quotes.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+/* Production line */
+const ST=[
+{n:'Curriculum file',t:'Git + JSON',k:'ai',d:'Lesson goal, CBSE link, key facts'},
+{n:'Script draft',t:'Gemini',k:'ai',d:'Story with Robo Raju, 5 min'},
+{n:'Fact check',t:'Teacher',k:'hum',d:'Science, maths, age, language'},
+{n:'Shot list & prompts',t:'Gemini agent',k:'ai',d:'20–25 shots, camera, style'},
+{n:'Character images',t:'Nano Banana',k:'ai',d:'Same Raju in every shot'},
+{n:'Video clips',t:'Omni / Veo / Flow',k:'ai',d:'About 3 tries per shot'},
+{n:'Pick best clips',t:'Founder',k:'hum',d:'Reject drift and errors'},
+{n:'Voice & music',t:'Gemini TTS, Lyria',k:'ai',d:'Hindi + English narration'},
+{n:'Assemble & subtitle',t:'FFmpeg script',k:'ai',d:'Diagrams drawn in code'},
+{n:'Final review',t:'Teacher + founder',k:'hum',d:'Watch fully, sign off'},
+{n:'Lesson pack',t:'wb-engine.js',k:'ai',d:'Worksheet, guide, quiz → library'}];
+const s=$('lineSvg');
+const drawLine=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const narrow=W<640,cols=narrow?2:(W<1000?4:6);
+const rows=Math.ceil(ST.length/cols);
+const padX=narrow?18:40,padY=34,cw=(W-padX*2)/cols,rh=(H-padY*2)/rows;
+const pos=ST.map((_,i)=>{const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;return{x:padX+cw*c+cw/2,y:padY+rh*r+rh*.32}});
+let path='M'+pos[0].x+' '+pos[0].y;
+for(let i=1;i<pos.length;i++){const a=pos[i-1],b=pos[i];if(a.y===b.y)path+=' L'+b.x+' '+b.y;else{const dx=(Math.floor((i-1)/cols)%2?-1:1)*Math.min(cw*.45,60);path+=` C${a.x+dx*1.6} ${a.y} ${b.x+dx*1.6} ${b.y} ${b.x} ${b.y}`}}
+const R=narrow?20:26,fs=narrow?13:14;
+let g=`<path d="${path}" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path id="rt" d="${path}" fill="none" stroke="var(--lime)" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+pos.forEach((p,i)=>{const st=ST[i],h=st.k==='hum';
+g+=`<ellipse cx="${p.x}" cy="${p.y+R+4}" rx="${R*.9}" ry="5" fill="var(--line)"/>`;
+g+=h?`<rect x="${p.x-R}" y="${p.y-R}" width="${R*2}" height="${R*2}" rx="8" fill="var(--hum)"/><path d="M${p.x-R*.42} ${p.y} l${R*.3} ${R*.32} l${R*.55} -${R*.62}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+:`<circle cx="${p.x}" cy="${p.y}" r="${R}" fill="var(--lime)"/><circle cx="${p.x-R*.3}" cy="${p.y-R*.3}" r="${R*.28}" fill="#fff" opacity=".45"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#111" style="stroke:none">${i+1}</text>`;
+const lw=cw-10;
+g+=`<text x="${p.x}" y="${p.y+R+24}" text-anchor="middle" font-size="${fs+1}" font-weight="800" fill="var(--ink)">${esc(st.n)}</text>`;
+g+=`<text x="${p.x}" y="${p.y+R+42}" text-anchor="middle" font-size="${fs}" fill="var(--leaf)" font-weight="800">${esc(st.t)}</text>`;
+if(!narrow&&lw>200)g+=`<text x="${p.x}" y="${p.y+R+60}" text-anchor="middle" font-size="13" fill="var(--soft)">${esc(st.d)}</text>`;});
+g+=`<circle class="tok" r="7" fill="#111" stroke="var(--lime)" stroke-width="3"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>`;
+s.innerHTML=g;};
+const fig=$('lineFig');
+const setH=()=>{const W=fig.clientWidth;const cols=W<640?2:(W<1000?4:6);const rows=Math.ceil(ST.length/cols);fig.style.minHeight=(rows*(W<640?130:150)+40)+'px'};
+setH();const roLine=new ResizeObserver(()=>{setH();drawLine()});roLine.observe(fig);
+
+/* Courses */
+const C=[
+[3,'Discover','Robo Raju’s Thinking Adventures','CT & AI (CBSE 3–5)',24,'core',''],
+[3,'Discover','Wonder Science: My Body & Nature','Science',20,'',''],
+[4,'Discover','Robo Raju: Patterns & Machines','CT & AI',24,'core',''],
+[4,'Discover','Wonder Science: Energy Around Us','Science',20,'',''],
+[4,'Discover','Maths Stories: Shapes & Fractions','Maths',16,'',''],
+[5,'Discover','Young AI Detectives','CT & AI',24,'core',''],
+[5,'Discover','Wonder Science: Earth & Space','Space science',20,'',''],
+[5,'Discover','Little Inventors (paper + kit)','Design thinking',12,'','kit'],
+[6,'Build','How Computers Think','CT & AI (CBSE 6–8)',30,'core',''],
+[6,'Build','Electricity & Circuits Stories','Electronics',16,'','kit'],
+[6,'Build','Space Explorers','Astronomy',12,'',''],
+[7,'Build','How AI Learns','CT & AI · pilot course',30,'core',''],
+[7,'Build','Code Your First Programs','Coding (Scratch → Python)',20,'',''],
+[7,'Build','Sensors & Smart Gadgets','Electronics / IoT',16,'','kit'],
+[8,'Build','AI Around Us & Digital Safety','CT & AI',30,'core',''],
+[8,'Build','Robotics Basics','Robotics',16,'','kit'],
+[8,'Build','Climate & Environment Lab','Environmental science',12,'',''],
+[8,'Build','3D Design with Tinkercad','3D modelling',12,'',''],
+[9,'Apply','AI Visual Companion I','AI 417 (optional subject)',24,'core',''],
+[9,'Apply','Physics Made Visible','Science concepts',24,'',''],
+[9,'Apply','IoT Builders','IoT',16,'','kit'],
+[10,'Apply','AI Visual Companion II','AI 417',20,'core',''],
+[10,'Apply','Board Science in Animation','Physics · Chemistry · Biology',24,'',''],
+[11,'Advance','AI Visual Companion III','AI 843',24,'core',''],
+[11,'Advance','Startup & Innovation','Entrepreneurship (066)',16,'',''],
+[11,'Advance','Hard Concepts, Clearly','Physics & Chemistry',24,'',''],
+[12,'Advance','AI Visual Companion IV','AI 843',20,'core',''],
+[12,'Advance','Career Compass: Tech & Innovation','Career readiness',10,'',''],
+[12,'Advance','Board Revision in Animation','Physics · Chemistry · Biology',24,'','']];
+const ages={3:'8–9',4:'9–10',5:'10–11',6:'11–12',7:'12–13',8:'13–14',9:'14–15',10:'15–16',11:'16–17',12:'17–18'};
+const style={Discover:'Cartoon stories with Robo Raju',Build:'Explain, then build',Apply:'Exam-linked visual companions',Advance:'Concepts + careers'};
+const drawLadder=f=>{let h='';for(let k=3;k<=12;k++){const cs=C.filter(c=>c[0]===k&&(f==='all'||c[1]===f));if(!cs.length)continue;
+h+=`<div class="rung"><div><div class="cls">Class ${k}</div><div class="stage">${esc(cs[0][1])} · age ${ages[k]}<br>${esc(style[cs[0][1]])}</div></div><div>`+cs.map(c=>`<div class="course ${c[5]}"><b>${esc(c[2])}</b><small>${esc(c[3])} · ${c[4]} lessons ${c[5]?'<span class="tag core">core</span>':'<span class="tag">elective</span>'}${c[6]?'<span class="tag kit">kit</span>':''}</small></div>`).join('')+'</div></div>'}
+$('ladder').innerHTML=h};
+drawLadder('all');
+document.querySelectorAll('#courses .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#courses .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawLadder(b.dataset.f)}));
+const CAT=C.reduce((a,c)=>a+c[4],0);$('catN').textContent=CAT;
+
+/* Pilot */
+const P=[
+['1','What is an algorithm?','Raju makes chai by following steps; one step missing spoils it','Write steps for a school task; swap and test'],
+['2','Patterns everywhere','Kolam and rangoli patterns become repeat loops','Draw a kolam with a loop rule'],
+['3','What computers see','A photo zooms into pixels and numbers','Pixel-art grid worksheet'],
+['4','Teaching a machine','Raju learns ripe vs raw mangoes from examples','Sort cards into training and test data'],
+['5','When AI gets it wrong','A sorter fails on new mangoes: bias explained','Find the bias in a sample dataset'],
+['6','The next-word game','How a chatbot guesses words, one at a time','Class plays the next-word game'],
+['7','Is it real?','A fake video spreads; the 4-step check stops it','Check 4 posts with the checklist'],
+['8','Our AI helper','Recap story; students plan an AI helper for school','Team poster + 2-min pitch to class']];
+$('pilotRows').innerHTML=P.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const PB=[['Hook question',3],['Animated video',5],['Teacher-led activity',17],['Worksheet / quiz',10],['Recap & exit ticket',5]];
+$('periodBars').innerHTML=PB.map(b=>`<div class="bar"><span>${b[0]}</span><i style="width:${b[1]/17*100}%"></i><em>${b[1]} min</em></div>`).join('');
+
+/* Tools */
+const T=[
+['Gemini (API / AI Studio)','Text and reasoning model','Scripts, fact-check prompts, shot lists, quizzes','A few rupees per lesson'],
+['Gemini Omni 1.2 Flash','Video model, GA 6 Nov 2026, replacing Veo; 3–15 s clips, reference images, native audio','Main clip generator via API','≈ $0.07/s at 720p (≈ ₹6.5/s)'],
+['Veo 3.1 (Vertex AI)','Older video model, still on Vertex until at least May 2027','Back-up; Veo 3.1 Lite for cheap shots','Lite $0.05/s · Fast $0.10/s · full $0.40/s (720p, with audio)'],
+['Google Flow','Hands-on filmmaking studio in the browser; no official API','Manual shots when tuning style','AI Pro ₹1,950/mo (1,000 credits) · Ultra ₹6,500/mo (10,000)'],
+['Nano Banana 2.1','Image model with character consistency','Robo Raju character sheets and still scenes','≈ $0.034 per image (≈ ₹3)'],
+['Gemini TTS','Text to speech, Hindi supported, up to 2 speakers','Narration in Hindi and English','≈ ₹1–2.5 per minute of audio'],
+['Lyria 3','Music generation','Theme tune and background music','$0.04 per 30-s clip'],
+['Google Antigravity','Agent-first coding platform (IDE, CLI, SDK). Does not generate video','Build and run the production scripts and agents','Free tier; AI Pro raises limits'],
+['FFmpeg / Remotion','Open-source video assembly','Join clips, voice, music, subtitles','Free']];
+$('toolRows').innerHTML=T.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* Time and cost calculator */
+const TIER={low:{m:.75,share:.3,tries:2.5,rate:4.6,extra:150,note:'Low budget: about 30% animated with Veo 3.1 Lite; the rest illustrated stills with gentle motion and code-drawn diagrams.'},
+bal:{m:1,share:.6,tries:3,rate:6.5,extra:150,note:'Balanced: about 60% animated with Omni 1.2 Flash at 720p, upscaled to 1080p; AI narration.'},
+prem:{m:1.5,share:.8,tries:4,rate:9.6,extra:3150,note:'Premium: about 80% animated with Omni at 1080p, more retakes, and a human voice artist (≈ ₹3,000 per video).'}};
+const ST2={team:1,tier:'bal',exp:'early'};
+const seg=(id,key,fn)=>document.querySelectorAll('#'+id+' .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));ST2[key]=key==='team'?+b.dataset.v:b.dataset.v;fn()}));
+const fmtW=h=>{const w=h;return w<1.5?Math.max(1,Math.round(w*5))+' days':(w<10?w.toFixed(1):Math.round(w))+' weeks'};
+const calc=()=>{
+const L=+$('lessons').value,V=+$('vmin').value,H=+$('hpw').value,t=TIER[ST2.tier],early=ST2.exp==='early';
+$('lessonsV').textContent=L+' lessons';$('vminV').textContent=V+' min';$('hpwV').textContent=H+' h';$('tierNote').textContent=t.note;
+const scale=.4+.12*V;
+const parts=[['Script & research',(early?2.5:1.5)*scale],['Shot prompts & images',(early?1.5:.7)*scale],['Generate & pick clips',(early?3:2)*scale*t.m],['Voice, edit, subtitles',(early?3:2)*scale*t.m],['Human reviews & fixes',(early?1.5:1)*scale],['Worksheet & guide pages',early?3:2]];
+const per=parts.reduce((a,p)=>a+p[1],0)*1.1;
+const tf={1:1,2:1.8,4:3.3}[ST2.team],cap=H*tf;
+const course=per*L;
+$('rWeeks').textContent=fmtW(course/cap);
+$('rLesson').textContent=per.toFixed(1)+' h';
+$('rCourse').textContent=Math.round(course)+' h';
+const cv=V*60*t.share*t.tries*t.rate+t.extra;
+$('rCostV').textContent=inr(cv);$('rCostC').textContent=inr(cv*L);
+$('rGrade').textContent=fmtW(per*56/cap);
+const cat=per*CAT/cap;$('rCat').textContent=(cat>52?(cat/52).toFixed(1)+' years':fmtW(cat));
+const mx=Math.max(...parts.map(p=>p[1]));
+$('hourBars').innerHTML=parts.map(p=>`<div class="bar"><span>${p[0]}</span><i class="${/Human/.test(p[0])?'h':''}" style="width:${p[1]/mx*100}%"></i><em>${p[1].toFixed(1)} h</em></div>`).join('');};
+['lessons','vmin','hpw'].forEach(id=>$(id).addEventListener('input',calc));
+seg('teamSeg','team',calc);seg('tierSeg','tier',calc);seg('expSeg','exp',calc);calc();
+
+/* Selling */
+const F=[
+['Dec wk 1–2','Clean the lead list','Keep private CBSE schools with Classes 6–8; add enrolment from UDISE+. Target 60 schools, starting with warm intros from partners.'],
+['Dec wk 2–4','Make 2 demo lessons','Lessons 1 and 4 of "How AI Learns", fully reviewed, plus a one-page proposal and price sheet.'],
+['Dec–Jan','Meet 40 schools','WhatsApp, then call, then visit. Ask for 15 minutes with the principal and the computer teacher together.'],
+['Jan','Run 12–15 demos','Teach one live period to a Class 7 section, with the teacher watching. Leave the sample worksheet.'],
+['Jan–Feb','6-week pilots in 5 schools','₹5,000 per school, credited to the annual licence. The school’s own teacher runs 6 lessons; Revonix visits twice.'],
+['Feb–Mar','Show results, sign','Before and after quiz scores, student work, teacher feedback. Annual licence signed before the fee structure is fixed.'],
+['Apr 2027','Launch and train','Half-day teacher training, printed workbooks, monthly check-in call, end-of-term report for the principal.']];
+$('funnel').innerHTML=F.map(f=>`<div class="step"><div class="when">${f[0]}</div><div><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div></div>`).join('');
+const WHO=[['Owner / trustee','Cost, admissions, reputation','Low price per student, parent showcase, 3-year discount'],['Principal','CBSE compliance, teacher workload, results','Mapping to CBSE handbook, pilot results, reports'],['Computer / science teacher','Less preparation, easy to run','Teacher guide, ready worksheets, one demo period'],['Parents','Child understands, not just memorises','Student projects and a short video at PTM'],['Students','Fun, characters, doing things','Robo Raju stories and hands-on activities']];
+$('whoRows').innerHTML=WHO.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* Pricing */
+const PK=[
+{k:'Starter',p:400,v:20,fx:8000,min:40000,inc:'Video library, digital worksheets, teacher guide, quizzes. School teacher delivers.'},
+{k:'Standard',p:750,v:140,fx:25000,min:75000,inc:'Starter + printed workbook per student, half-day teacher training, term reports for the principal, certificates.'},
+{k:'Premium',p:1500,v:600,fx:60000,min:150000,inc:'Standard + activity kits per section, monthly Revonix visit, annual showcase event for parents.'}];
+let pk=1;
+$('pkgSeg').innerHTML=PK.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===pk}">${p.k} · ${inr(p.p)}</button>`).join('');
+const price=()=>{const n=+$('stu').value,p=PK[pk];$('stuV').textContent=n+' students';
+const rev=Math.max(n*p.p,p.min),cost=n*p.v+p.fx,mar=(rev-cost)/rev;
+$('pRev').textContent=inr(rev);$('pPer').textContent=inr(rev/n);$('pCost').textContent=inr(cost);$('pMar').textContent=Math.round(mar*100)+'%';$('pNeed').textContent=Math.ceil(2500000/rev)+' schools';
+$('pkgCard').innerHTML=`<h3>${p.k}</h3><p>${esc(p.inc)}</p><p class="note">Minimum ${inr(p.min)} per school per year. Delivery cost estimate: ${inr(p.v)} per student + ${inr(p.fx)} per school.</p>`;};
+document.querySelectorAll('#pkgSeg .chip').forEach(b=>b.addEventListener('click',()=>{pk=+b.dataset.i;document.querySelectorAll('#pkgSeg .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));price()}));
+$('stu').addEventListener('input',price);price();
+
+/* Roadmap */
+const RM=[
+['Days 1–30','Prove we can make it','Build the smallest pipeline in Antigravity. Finish 2 demo lessons, then all 8 pilot lessons. Clean leads; book 15 meetings. Spend ≈ ₹30–40k on AI tools and printing.'],
+['Days 31–60','Prove schools want it','12–15 demos, 5 paid pilots running. Measure quiz gains and teacher effort. Fix lessons from classroom feedback.'],
+['Days 61–90','Get signatures','Convert 3–5 pilots to annual licences for April. Build lessons 9–20 of the core course. Write the teacher-training session.'],
+['Days 91–180','Deliver and widen','Launch in April. Finish the 30-lesson year for Classes 6–8. Start the Classes 3–5 Robo Raju course. Add one elective. Hire a video editor only when 5 schools have signed.']];
+$('road').innerHTML=RM.map(r=>`<div class="step"><div class="when">${r[0]}</div><div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>

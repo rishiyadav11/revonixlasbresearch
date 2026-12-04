@@ -23,3 +23,8 @@ If a session ends mid-phase, read this file and the newest files in `phase-*-not
 - Consolidated → `01-startup-research-audit.md`.
 - Gaps carried forward: live website not reviewed (domain blocked by session network policy); founder questions in Doc 1 §9.
 - Hypotheses H1–H7 (Doc 1 §10) are the test agenda for Phases 2–3.
+
+### Interim deliverable — 2026-12-04
+- Founder asked for a visual dashboard ahead of the phase sequence: `dashboard/index.html` (draft v0.1).
+- Early research done for it: `phase-2-notes/market-pricing-facts.md`, `phase-5-notes/google-ai-tools-facts.md` (partial Phase 2 and 5).
+- Dashboard numbers (pricing, production hours, catalogue) are preliminary and will be replaced by Phases 3–8 outputs.
