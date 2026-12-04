@@ -5,7 +5,7 @@ Output root: `strategy-2026/` (existing research is never modified)
 
 | Phase | Status | Output |
 |---|---|---|
-| 1. Repository exploration & historical research | IN PROGRESS | `phase-1-notes/`, `01-startup-research-audit.md` |
+| 1. Repository exploration & historical research | DONE (2026-12-04) | `phase-1-notes/`, `01-startup-research-audit.md` |
 | 2. Market & competitor research | NOT STARTED | `03-market-and-competitor-research.md` |
 | 3. Business model & financial validation | NOT STARTED | `02-new-business-strategy.md`, `08-financial-and-pricing-strategy.md` |
 | 4. Grade-wise curriculum architecture | NOT STARTED | `04-curriculum-class-3-12.md` |
@@ -16,3 +16,10 @@ Output root: `strategy-2026/` (existing research is never modified)
 
 ## Resume instructions
 If a session ends mid-phase, read this file and the newest files in `phase-*-notes/`, then continue the first phase not marked DONE.
+
+## Phase log
+### Phase 1 — DONE 2026-12-04
+- 7 agents (vision, pricing, customers/leads, curriculum 3–7, curriculum 8–12, brand/website, critical audit) → `phase-1-notes/`.
+- Consolidated → `01-startup-research-audit.md`.
+- Gaps carried forward: live website not reviewed (domain blocked by session network policy); founder questions in Doc 1 §9.
+- Hypotheses H1–H7 (Doc 1 §10) are the test agenda for Phases 2–3.
